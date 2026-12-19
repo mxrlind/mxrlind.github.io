@@ -134,6 +134,14 @@ html{font-size:clamp(16px,.45vw + 11px,19px)}
   .grade>.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;align-items:center}
   .card div{padding:1.75rem}
 }
+/* capa padrão */
+.capa{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;padding:1.5rem;text-align:center;border-bottom:3px solid var(--musgo);
+  background:radial-gradient(120% 90% at 50% 110%,#00e5ff2b,transparent 60%),radial-gradient(80% 70% at 100% 0,#7c5cff33,transparent),linear-gradient(#00e5ff12 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#00e5ff12 1px,transparent 1px) 0 0/28px 100%,#080a13}
+.capa small{margin:0;color:var(--musgo);font:700 .8rem Figtree,sans-serif;letter-spacing:.35em;text-transform:uppercase}
+.capa strong{font:800 clamp(1.5rem,2.6vw,2.4rem)/1.1 Syne,sans-serif;color:#fff;text-shadow:0 0 24px #00e5ff99}
+.capa.topo{aspect-ratio:auto;min-height:180px;border-radius:12px;margin-top:1.5rem}
+.capa.topo+h2,.card h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.capa.topo~.status{margin-top:1.25rem}
 </style>
 </head>
 <body>
@@ -149,7 +157,7 @@ html{font-size:clamp(16px,.45vw + 11px,19px)}
       <p>Entre numa pasta e veja o que ando construindo. Tem coisa para jogar agora mesmo no navegador.</p>
       <a class="btn" href="#jogos">Quero jogar</a>
       <a class="btn cheio" href="https://github.com/mxrlind">Meu GitHub</a>
-      <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram @iammarcinho18</a>
+      <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
   <div class="linha pastas"><a class="btn" href="#jogos"><span></span>Jogos</a><a class="btn" href="#saas"><span></span>SaaS</a><a class="btn" href="#futebol"><span></span>Futebol</a><a class="btn" href="#sites"><span></span>Sites</a><a class="btn" href="#ferramentas"><span></span>Ferramentas</a><a class="btn" href="#videos"><span></span>Vídeos</a></div>
@@ -201,7 +209,7 @@ html{font-size:clamp(16px,.45vw + 11px,19px)}
 
 </div>
 </main>
-<footer><div class="w">Márcio Josué, 2026. Fale comigo: <a href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">@iammarcinho18</a></div></footer>
+<footer><div class="w">Márcio Josué, 2026. <a href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a></div></footer>
 <dialog id="zoom"><form method="dialog"><button style="padding:0;border:0" aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
 <script src="diario.js"></script>
@@ -254,15 +262,18 @@ $('#replantar').onclick=()=>{cancelAnimationFrame(rodando);plantar()};
 plantar();
 
 // Cards e menu
+// capa padrão: a mesma para todo projeto
+function capa(p){return `<div class="capa" aria-hidden="true"><small>${document.querySelector(`#${p.aba} h2`).textContent}</small><strong>${p.nome}</strong></div>`}
 document.querySelectorAll('.aba .grade').forEach(g=>{
   const id=g.closest('.aba').id,lista=PROJETOS.filter(p=>p.aba===id&&(p.pct>70||p.destaque));
   if(!lista.length){document.querySelectorAll(`a[href="#${id}"]`).forEach(x=>x.remove());return}
-  g.innerHTML=lista.map(p=>`<a class="card" href="${p.slug?'#p-'+p.slug:p.link}">${p.img||p.fotos?`<img src="${img(p.img||p.fotos[0])}" alt="Tela de ${p.nome}" loading="lazy">`:`<div class="capa" aria-hidden="true">${p.nome}</div>`}<div><small>${p.status}</small><h3>${p.nome}</h3><p>${p.txt}</p><b>${p.slug?'Ver o projeto':p.acao}</b></div></a>`).join('');
+  g.innerHTML=lista.map(p=>`<a class="card" href="${p.slug?'#p-'+p.slug:p.link}">${capa(p)}<div><small>${p.status}</small><h3>${p.nome}</h3><p>${p.txt}</p><b>${p.slug?'Ver o projeto':p.acao}</b></div></a>`).join('');
   document.querySelector(`.pastas a[href="#${g.closest('.aba').id}"] span`).textContent=lista.length;
 });
 // uma página por projeto
 PROJETOS.filter(p=>p.slug).forEach(p=>$('main').insertAdjacentHTML('beforeend',`<section class="aba" id="p-${p.slug}" data-menu="${p.aba}" hidden><div class="w">
   <p><a class="btn" href="#${p.aba}">← Voltar</a></p>
+  <div class="capa topo">${capa(p).slice(capa(p).indexOf('>')+1)}
   <h2>${p.nome}</h2><p class="status">${p.status} · feito com ${p.tec}</p>
   <div class="sobre-p">${p.sobre.map(t=>`<p>${t}</p>`).join('')}</div>
   ${p.link?`<a class="btn cheio" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:'<p class="status">Ainda sem link público.</p>'}
