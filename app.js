@@ -54,14 +54,16 @@ function abrir(clicou){
   $$('.tela').forEach(t=>t.hidden=t!==tela);
   if(mudou||p||clicou){
     const volta=mudou&&!primeira&&tela.id==='lista'&&hash===saida.hash;
-    if(volta)scrollTo({top:saida.y,behavior:'instant'});
+    const cartao=mudou&&clicou==='voltar'&&tela.id==='lista'&&fotoDe(hashAtual); // "Voltar para os projetos" devolve ao card de onde a pessoa saiu
+    if(cartao)cartao.scrollIntoView({block:'center',behavior:'instant'});
+    else if(volta)scrollTo({top:saida.y,behavior:'instant'});
     else if(alvo===tela||alvo.id==='inicio')scrollTo({top:0,behavior:'instant'});
     else alvo.scrollIntoView({behavior:'instant'});
     if(!primeira&&tela.id!=='lista')tela.querySelector('h1').focus({preventScroll:true});
   }
   if(tela.id!=='lista')marcar(p?p.aba:'jogos');else if(primeira)marcar(alvo.id);
   document.title=p?`${p.nome} · Márcio Josué`:tela.id==='floresta'?'Floresta Física · Márcio Josué':tituloBase;
-  telaAtual=tela;hashAtual=hash;
+  telaAtual=tela;hashAtual=hash;history.scrollRestoration='auto';
 }
 const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id)}),{rootMargin:'-45% 0px -54%'});
 $$('#inicio,.pagina,#sobre').forEach(s=>olho.observe(s));
@@ -77,11 +79,16 @@ function transitar(fn,indo){
   t.ready.catch(()=>{}); // clique rápido pula a animação anterior
   t.finished.finally(limpar);
 }
+// ao trocar de tela, quem devolve a rolagem é o abrir(); se ficar com o navegador, ele rola a tela antiga antes do fade
+const ir=(hash,clicou=true)=>transitar(()=>{
+  if(document.getElementById(hash.slice(1))?.closest('.tela')!==telaAtual)history.scrollRestoration='manual';
+  location.hash=hash;abrir(clicou);
+},hash.slice(1));
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
-  transitar(()=>{location.hash=a.hash;abrir(true)},a.hash.slice(1));
+  ir(a.hash,a.closest('.tela')?'voltar':true);
 });
 // botão voltar do navegador (o clique acima já abriu a tela, então aqui não há nada a fazer)
 addEventListener('hashchange',()=>{const hash=location.hash.slice(1);if(hash!==hashAtual)transitar(()=>abrir(),hash)});

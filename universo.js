@@ -150,7 +150,7 @@ const mundos=visiveis.map((p,i)=>{
 aneis.forEach((ms,a)=>ms.forEach((m,i)=>m.ang=i/ms.length*TAU+a*.7+.5));
 const estrelas=Array.from({length:110},(_,i)=>[(i*.61803)%1,(i*.41421+i*i*.0137)%1,.5+(i%5)*.22]);
 
-let L=0,A=0,area=0,cy=0,esc=1,emPe=false, foco=null,sobre=null,ritmo=1,u=1,mergulho=0,aoChegar=null,relogio=0,antesU=0,quadroU=0,mx=0,my=0;
+let L=0,A=0,area=0,cy=0,esc=1,emPe=false, foco=null,sobre=null,ritmo=1,u=1,mergulho=0,aoChegar=null,relogio=0,antesU=0,quadroU=0,mx=0,my=0,ax=0,ay=0;
 function medir(){
   const r=Math.min(devicePixelRatio,2);L=capa.clientWidth;A=capa.clientHeight;
   if(!L)return;
@@ -189,6 +189,7 @@ function desenharUniverso(agora){
   if(!L)return;
   const puxa=ms=>calmo?1:1-Math.exp(-dt/ms);
   ritmo+=((foco?0:sobre?.08:1)-ritmo)*puxa(200);u+=((foco?0:1)-u)*puxa(230);
+  mx+=(ax-mx)*puxa(150);my+=(ay-my)*puxa(150);
   if(!calmo)relogio+=dt/1000;
   for(const m of mundos){
     if(!calmo)m.ang+=dt/1000*[.06,.043,.03][m.anel]*ritmo;
@@ -204,15 +205,16 @@ function desenharUniverso(agora){
   for(const m of [...mundos].sort((a,b)=>a.f-b.f||a.fundo-b.fundo))desenharMundo(m.fundo<0&&m.f<.02?gA:gF,m,dt);
   if(sobre&&!foco)rotular(sobre);
   if(mergulho){
-    mergulho=Math.min(1,mergulho+dt/700);
+    mergulho=Math.min(1,mergulho+dt/420);
     gF.globalAlpha=limita((mergulho-.45)/.45,0,1);gF.fillStyle=foco.cor;gF.fillRect(0,0,L,A);gF.globalAlpha=1;
     if(mergulho===1&&aoChegar){const ir=aoChegar;aoChegar=null;ir()}
   }
 }
 
 // ---------- Chegar perto, entrar e voltar ----------
-function focar(m){
+function focar(m,historico=true){
   if(mergulho)return;
+  if(historico)history[foco?'replaceState':'pushState']({mundo:mundos.indexOf(m)},'');
   foco=m;sobre=null;const p=m.p, pagina=p.slug?`#p-${p.slug}`:p.link?.startsWith('#')?p.link:null;
   painel.dataset.mundo=p.aba;painel.hidden=false;capa.classList.add('perto');
   painel.querySelector('.estado').textContent=p.status;
@@ -223,7 +225,12 @@ function focar(m){
   if(!b.hidden){b.href=pagina||p.link;b.textContent=pagina?'Entrar neste mundo':p.acao;b.target=pagina?'':'_blank';b.rel='noopener'}
   painel.querySelector('h2').focus({preventScroll:true});
 }
-function afastar(){if(mergulho)return;foco=null;painel.hidden=true;capa.classList.remove('perto');$('#visitar').focus({preventScroll:true})}
+function fechar(){const tinha=painel.contains(document.activeElement);foco=null;painel.hidden=true;capa.classList.remove('perto');if(tinha)$('#visitar').focus({preventScroll:true})}
+function afastar(){if(!foco||mergulho)return;fechar();history.back()}
+// o mundo aberto mora no histórico: o voltar do navegador fecha, e voltar de um projeto reabre
+function sincronizar(){const m=mundos[history.state?.mundo];if(m)focar(m,false);else if(foco&&!mergulho)fechar()}
+addEventListener('popstate',sincronizar);
+$('.marca').addEventListener('click',e=>{if(foco){e.preventDefault();e.stopPropagation();scrollTo({top:0,behavior:'instant'});afastar()}});
 const vizinho=n=>focar(mundos[(mundos.indexOf(foco)+n+mundos.length)%mundos.length]);
 $('#visitar').onclick=()=>focar(mundos[0]);
 $('#afastar').onclick=afastar;
@@ -235,7 +242,7 @@ $('#entrar').onclick=e=>{
   e.preventDefault();e.stopPropagation();
   if(mergulho)return;
   capa.classList.add('mergulha');mergulho=.001;
-  aoChegar=()=>transitar(()=>{location.hash=hash;abrir(true)},hash.slice(1));
+  aoChegar=()=>ir(hash);
 };
 addEventListener('keydown',e=>{
   if(!foco||!capa.offsetParent&&!capa.getClientRects().length)return;
@@ -249,7 +256,7 @@ const achar=(x,y)=>mundos.filter(m=>Math.hypot(m.x-x,m.y-y)<Math.max(m.R*1.15,em
 frente.onpointermove=e=>{
   if(e.pointerType==='touch')return;
   const [x,y]=noPonto(e);sobre=foco?null:achar(x,y);
-  if(!calmo){mx=x/L*2-1;my=y/A*2-1}
+  if(!calmo){ax=x/L*2-1;ay=y/A*2-1}
   frente.style.cursor=sobre||foco&&noFoco(x,y)?'pointer':'';
 };
 frente.onpointerleave=()=>sobre=null;
@@ -260,6 +267,7 @@ frente.onclick=e=>{
   else afastar();
 };
 
+sincronizar();
 new ResizeObserver(medir).observe(capa);
 new IntersectionObserver(es=>{
   cancelAnimationFrame(quadroU);antesU=0;
