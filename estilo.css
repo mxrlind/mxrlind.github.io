@@ -1,7 +1,8 @@
 /* Cada página do álbum tem sua cor: --fundo (página), --texto (sobre ela) e --pop (destaque). */
 :root{--tinta:#17123a;--ouro:#ffc928;--verde:#0b7542;--azul:#2545e0;--tomate:#ff6242;--rosa:#ff9fc9;--ceu:#8fd5f5;
   --fundo:var(--ouro);--texto:var(--tinta);--pop:var(--tinta);--sobre-pop:#fff;
-  --display:"Dela Gothic One",Impact,sans-serif;--estreita:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+  --display:"Dela Gothic One",Impact,sans-serif;--estreita:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--dados:"Martian Mono",ui-monospace,monospace;
+  --fade:clamp(6rem,12vw,11rem)}
 [data-cor=jogos]{--fundo:var(--verde);--texto:#fff;--pop:var(--ouro);--sobre-pop:var(--tinta)}
 [data-cor=saas]{--fundo:var(--azul);--texto:#fff;--pop:var(--ouro);--sobre-pop:var(--tinta)}
 [data-cor=futebol]{--fundo:var(--tomate);--texto:var(--tinta);--pop:var(--tinta);--sobre-pop:#fff}
@@ -11,7 +12,7 @@
 
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:3.5rem;font-size:clamp(16px,.35vw + 12px,19px)}
+html{scroll-padding-top:3.5rem;font-size:clamp(16px,.35vw + 12px,19px)}
 body{font:1.0625rem/1.55 "Sofia Sans",sans-serif;background:var(--tinta);color:var(--tinta)}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -37,9 +38,16 @@ nav a[data-cor]:hover{box-shadow:inset 0 -5px var(--fundo)}
 nav a[aria-current]{background:var(--fundo);color:var(--texto)}
 .marca{margin-right:auto;padding-left:0;font:400 1.05rem/1 var(--display)}
 
+/* fade entre telas */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+::view-transition-group(carta){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
+#projeto .ficha .fig{view-transition-name:carta}
+
 /* capa */
+#campo{position:absolute;inset:0;width:100%;height:100%}
 /* gramado à noite: faixas de corte e, atrás da foto, o círculo central */
-.capa{--fundo:var(--tinta);--texto:#fff;--pop:var(--tomate);--sobre-pop:var(--tinta);overflow:hidden;background:repeating-linear-gradient(90deg,#17123a 0 9vw,#1d1748 9vw 18vw)}
+.capa{position:relative;--fundo:var(--tinta);--texto:#fff;--pop:var(--tomate);--sobre-pop:var(--tinta);overflow:hidden;background:repeating-linear-gradient(90deg,#17123a 0 9vw,#1d1748 9vw 18vw)}
 .capa .w{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;min-height:calc(100svh - 3.5rem);padding-block:3rem}
 .capa h1{font-size:clamp(3.4rem,9.2vw,9.5rem);line-height:.95;margin-left:-.04em}
 .capa p{max-width:33rem;font-size:1.2rem;margin-bottom:1.75rem}
@@ -68,7 +76,7 @@ nav a[aria-current]{background:var(--fundo);color:var(--texto)}
 .fig{position:relative;display:block;background:#fff;color:var(--tinta);padding:.6rem .6rem 0;border-radius:5px;text-decoration:none;box-shadow:0 1px 2px #17123a59,0 6px 14px -6px #17123a80;rotate:var(--giro,0deg);transition:rotate .2s,translate .2s,box-shadow .2s}
 .fig img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--tinta);border-radius:2px}
 .nome{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.45rem .1rem .3rem;font:900 1.75rem/1 var(--estreita)}
-.cod{font-weight:700;font-size:1.15rem;white-space:nowrap}
+.cod{font:500 .72rem/1 var(--dados);white-space:nowrap}
 /* a ponta descola */
 a.fig::after{content:"";position:absolute;right:-1px;bottom:-1px;width:0;aspect-ratio:1;background:linear-gradient(135deg,#fff,#d9d7e6 46%,#8f8bad 50%,var(--fundo) 51%);border-top-left-radius:5px;transition:width .2s}
 a.fig:hover,a.fig:focus-visible{rotate:0deg;translate:0 -5px;box-shadow:0 2px 3px #17123a40,0 18px 26px -10px #17123a99}
@@ -78,24 +86,30 @@ a.fig:hover::after,a.fig:focus-visible::after{width:2.4rem}
 
 /* páginas */
 .pagina,#projeto{overflow-x:clip}
-.pagina{padding:clamp(3.5rem,8vw,7rem) max(1rem,4vw,(100% - 1400px)/2)}
+.pagina{padding:calc(var(--fade) + 2.5rem) max(1rem,4vw,(100% - 1400px)/2) clamp(3.5rem,8vw,7rem);scroll-margin-top:calc(var(--fade)*-.8)}
+/* malha técnica, e a cor da página anterior se desfaz nesta (--antes vem do app.js) */
+.pagina[data-cor],#projeto[data-cor]{--malha:color-mix(in srgb,var(--texto) 8%,transparent);--fim:transparent;
+  background-image:linear-gradient(in oklab to top,var(--fim),transparent var(--fade)),linear-gradient(var(--malha) 1px,transparent 1px),linear-gradient(90deg,var(--malha) 1px,transparent 1px),linear-gradient(in oklab,var(--antes,var(--fundo)),var(--fundo) var(--fade));
+  background-size:auto,3rem 3rem,3rem 3rem,auto;background-position:0 0,50% 0,50% 0,0 0}
+.pagina[data-cor]:last-of-type,#projeto[data-cor]{--fim:var(--tinta);padding-bottom:calc(var(--fade) + 3rem)}
 .topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.5rem 2rem;margin-bottom:clamp(1.75rem,4vw,3.25rem)}
 .topo h2{font-size:clamp(2.7rem,9.5vw,8.5rem);margin-left:-.04em}
-.placar{font:700 1.6rem/1 var(--estreita);padding-bottom:.4rem}
+.placar{font:500 .95rem/1 var(--dados);padding-bottom:.4rem}
 .placar b{font:400 2.6rem/1 var(--display)}
 .vagas{display:grid;gap:2.25rem 1.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
-.moldura{border:2px dashed color-mix(in srgb,var(--texto) 55%,transparent);border-radius:8px;padding:.35rem}
+/* cantos de mira; vaga vazia continua tracejada */
+.moldura{--c:color-mix(in srgb,var(--texto) 75%,transparent);padding:.6rem;background:conic-gradient(from 90deg at left 2px top 2px,#0000 90deg,var(--c) 0) 0 0,conic-gradient(from 180deg at right 2px top 2px,#0000 90deg,var(--c) 0) 100% 0,conic-gradient(at left 2px bottom 2px,#0000 90deg,var(--c) 0) 0 100%,conic-gradient(from -90deg at right 2px bottom 2px,#0000 90deg,var(--c) 0) 100% 100%;background-size:1.5rem 1.5rem;background-repeat:no-repeat}
 .vaga p{margin-top:.85rem;max-width:34rem}
-.vaga small{display:block;margin-top:.8rem;font-weight:800;font-size:1rem}
+.vaga small{display:block;margin-top:.9rem;font:500 .78rem/1.4 var(--dados)}
 .vaga small+p{margin-top:.15rem}
-.vazia .moldura{display:grid;place-content:center;justify-items:center;gap:.4rem;aspect-ratio:16/11.8;text-align:center;font:700 1.5rem/1 var(--estreita)}
+.vazia .moldura{background:none;border:2px dashed color-mix(in srgb,var(--texto) 55%,transparent);border-radius:8px;display:grid;place-content:center;justify-items:center;gap:.4rem;aspect-ratio:16/11.8;text-align:center;font:700 1.5rem/1 var(--estreita)}
 .vazia b{font:400 3.4rem/1 var(--display)}
 @media(min-width:900px){
   .vagas{grid-template-columns:1fr 1fr .6fr}
   .vagas:has(>:nth-child(4)){grid-template-columns:repeat(4,1fr)}
   .vagas:has(>:nth-child(4))>.grande{grid-area:span 2/span 2}
   .vagas:not(:has(>:nth-child(3))){grid-template-columns:1.5fr 1fr}
-  .grande .nome{font-size:2.8rem}.grande .cod{font-size:1.6rem}.grande .brilho{bottom:4rem}
+  .grande .nome{font-size:2.8rem}.grande .cod{font-size:.95rem}.grande .brilho{bottom:4rem}
   .grande p{font-size:1.2rem}
   .vagas:has(>:nth-child(3)):not(:has(>:nth-child(4))) .vazia .moldura{aspect-ratio:3/4}
 }
@@ -106,7 +120,7 @@ a.fig:hover::after,a.fig:focus-visible::after{width:2.4rem}
 #projeto{padding:2rem 0 5rem;min-height:calc(100svh - 3.5rem)}
 .ficha{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin:2rem 0 4rem}
 .ficha h1{font-size:clamp(2.3rem,4.6vw,4.6rem);overflow-wrap:anywhere}
-.ficha .status{font-weight:800;margin:1rem 0}
+.ficha .status{font:500 .85rem/1.6 var(--dados);margin:1rem 0}
 .ficha p{max-width:38rem;margin-bottom:.9rem}
 .ficha .btn{margin-top:.6rem}
 .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.25rem;margin-top:1.75rem}
@@ -172,4 +186,4 @@ dialog::backdrop{background:#17123af2}
   .tiradas{grid-template-columns:1fr;gap:1rem;width:min(15rem,100%);margin:1.25rem auto}
   .tiradas .fig img{aspect-ratio:16/8}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
