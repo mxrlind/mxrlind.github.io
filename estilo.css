@@ -14,7 +14,7 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:3.5rem;font-size:clamp(16px,.35vw + 12px,19px)}
 body{font:1.0625rem/1.55 "Sofia Sans",sans-serif;background:var(--tinta);color:var(--tinta)}
-img{display:block;max-width:100%}
+img,picture{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 h1,h2{font-family:var(--display);font-weight:400;line-height:1;letter-spacing:-.02em;text-wrap:balance}
@@ -119,8 +119,8 @@ nav a[href="#sobre"]:hover{box-shadow:inset 0 -5px #fff}
 
 /* floresta */
 .mata{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 3.5rem);padding:3rem 0;overflow:hidden;color:#fff;--texto:#fff}
-.mata>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-.mata>img.on{opacity:1}
+.mata img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.mata img.on{opacity:1}
 .mata::after{content:"";position:absolute;inset:0;background:linear-gradient(#17123a00 25%,#17123ae6 92%)}
 .mata .w{position:relative;z-index:1}
 .mata h1{font-size:clamp(3rem,9.5vw,9rem)}

@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=8">
 </head>
 <body>
 <nav aria-label="Categorias"><div class="w">
@@ -83,9 +83,9 @@
 
 <div class="tela" id="floresta" data-cor="jogos" hidden>
   <header class="mata">
-    <img class="on" src="img/dia.webp" alt="Pinheiro tombando numa floresta, captura do jogo">
-    <img src="img/anoitecer.webp" alt="Abrigo com fogueira ao anoitecer, captura do jogo" loading="lazy">
-    <img src="img/inverno.webp" alt="Floresta nevando, captura do jogo" loading="lazy">
+    <picture><source media="(max-width:640px)" srcset="img/celular/dia_alto.webp"><img class="on" src="img/dia.webp" alt="Pinheiro tombando numa floresta, captura do jogo"></picture>
+    <picture><source media="(max-width:640px)" srcset="img/celular/anoitecer_alto.webp"><img src="img/anoitecer.webp" alt="Abrigo com fogueira ao anoitecer, captura do jogo" loading="lazy"></picture>
+    <picture><source media="(max-width:640px)" srcset="img/celular/inverno_alto.webp"><img src="img/inverno.webp" alt="Floresta nevando, captura do jogo" loading="lazy"></picture>
     <div class="w">
       <h1 tabindex="-1">Floresta Física</h1>
       <p>Um jogo de sobrevivência onde pedras rolam, árvores tombam pelo próprio peso e abrigos desabam. Estou fazendo, e conto tudo aqui.</p>
@@ -134,7 +134,7 @@
 
 <script src="diario.js?v=4"></script>
 <script src="projetos.js?v=8"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="universo.js?v=2"></script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const img=n=>`img/${n}.webp`;
+// no celular entra a versão leve, que o empacotar.py cria em img/celular; o src é sempre a grande, e é ela que o zoom abre
+const figura=(n,alt='')=>`<picture><source media="(max-width:640px)" srcset="img/celular/${n}.webp"><img src="${img(n)}" alt="${alt}" loading="lazy"></picture>`;
+// foto nova ainda sem versão leve: fica a grande
+addEventListener('error',e=>{if(e.target.matches?.('picture img'))e.target.previousElementSibling?.remove()},true);
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ---------- Projetos ----------
 // quem aparece na lista, na ordem das páginas
 const visiveis=[...$$('.pagina')].flatMap(pag=>PROJETOS.filter(p=>p.aba===pag.id&&(p.pct>70||p.destaque)));
-const foto=p=>`<span class="foto"><img src="${img(p.capa)}" alt="" loading="lazy"></span>`;
+const foto=p=>`<span class="foto">${figura(p.capa)}</span>`;
 const item=p=>`<a class="item${p.destaque?' grande':''}" href="${p.slug?`#p-${p.slug}`:p.link}">
   <span class="texto"><span class="estado">${p.status}</span><h3>${p.nome}</h3><span class="txt">${p.txt}</span></span>${foto(p)}</a>`;
 
@@ -36,7 +40,7 @@ function mostrarProjeto(p){
       ${p.sobre.map(t=>`<p>${t}</p>`).join('')}
       ${p.link?`<a class="btn cheio" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:'<p class="status">Ainda sem link público.</p>'}
     </div></div>
-    <div class="fotos">${p.fotos.map((f,i)=>`<button><img src="${img(f)}" alt="${p.nome}, tela ${i+1}" loading="lazy"></button>`).join('')}</div>
+    <div class="fotos">${p.fotos.map((f,i)=>`<button>${figura(f,`${p.nome}, tela ${i+1}`)}</button>`).join('')}</div>
     <p class="volta"><a class="btn" href="#p-${prox.slug}">Próximo projeto: ${prox.nome} →</a></p></div>`;
 }
 
@@ -94,17 +98,19 @@ document.addEventListener('click',e=>{
 addEventListener('hashchange',()=>{const hash=location.hash.slice(1);if(hash!==hashAtual)transitar(()=>abrir(),hash)});
 
 // ---------- Floresta Física ----------
-const cenas=$$('.mata>img');
+const cenas=$$('.mata img');
 $$('.hora button').forEach((b,i,todos)=>b.onclick=()=>{
   todos.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));
   cenas.forEach((c,j)=>c.classList.toggle('on',i===j));
 });
-$('#posts').innerHTML=DIARIO.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?`<img src="${img(p.img)}" alt="" loading="lazy">`:''}</article>`).join('');
+$('#posts').innerHTML=DIARIO.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?figura(p.img):''}</article>`).join('');
 $('#fotos').innerHTML=[['gelo','Lago congelado'],['matilha','A matilha à noite'],['urso','Urso na beira'],['cachoeira','Cachoeira'],['serraria','Serraria na roda d’água'],['tora','Árvore no chão'],['casa','Cabana de toras'],['ruina','Ruína'],['lago','Amanhecer']]
-  .map(([f,t])=>`<button><img src="${img(f)}" alt="" width="1600" height="900" style="height:auto" loading="lazy"><span>${t}</span></button>`).join('');
+  .map(([f,t])=>`<button>${figura(f)}<span>${t}</span></button>`).join('');
 document.addEventListener('click',e=>{
   const b=e.target.closest('.fotos button');if(!b)return;
-  const z=$('#zoom img'), i=b.querySelector('img');z.src=i.src;z.alt=i.alt||b.textContent;$('#zoom').showModal();
+  const z=$('#zoom img'), i=b.querySelector('img');
+  z.src=i.currentSrc;z.src=i.src; // abre na hora com a foto que já está na tela, e a grande entra no lugar quando chegar
+  z.alt=i.alt||b.textContent;$('#zoom').showModal();
 });
 
 // Árvore: pêndulo invertido (aceleração cresce com o seno da inclinação), quica no chão.
