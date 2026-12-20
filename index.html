@@ -3,335 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Márcio Josué · jogos e sistemas</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
-<meta name="description" content="Diário do jogo Floresta Física e outros projetos de Márcio Josué.">
+<title>Márcio Josué · jogos, sistemas e sites</title>
+<meta name="description" content="O álbum de projetos de Márcio Josué: jogos, sistemas, futebol e sites, com telas, explicação e links.">
+<meta name="theme-color" content="#17123a">
 <meta property="og:title" content="Márcio Josué · jogos, sistemas e sites">
-<meta property="og:description" content="Os projetos que ando construindo, com telas, explicação e links.">
+<meta property="og:description" content="O álbum com os projetos que ando construindo, com telas, explicação e links.">
 <meta property="og:image" content="https://mxrlind.github.io/img/dia.webp">
 <meta property="og:url" content="https://mxrlind.github.io/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--noite:#05060b;--mata:#0d1019;--papel:#090b13;--tinta:#eaf6ff;--musgo:#00e5ff;--brasa:#00e5ff;--roxo:#7c5cff;--claro:#eaf6ff}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{font:1.0625rem/1.65 Figtree,system-ui,sans-serif;background:var(--noite);color:var(--claro)}
-h1,h2,h3{font-family:Syne,system-ui,sans-serif;font-weight:400;line-height:1.08}
-h2{font-size:clamp(1.45rem,6vw,3.4rem);overflow-wrap:anywhere;margin-bottom:.5rem}
-a{color:inherit}
-img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
-.w{width:min(1120px,100% - 2.5rem);margin:auto}
-section{padding:6rem 0}
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:8rem 0 3rem;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
-.hero img.on{opacity:1}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(#05060b99,transparent 25%,transparent 40%,var(--noite) 96%)}
-.hero .w{position:relative;z-index:2}
-h1,.titulo{text-shadow:0 4px 30px #000a}
-.hero p{max-width:34rem;font-size:1.2rem;margin:1rem 0 1.75rem;text-shadow:0 2px 12px #000}
-.linha{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
-.btn,button{font:700 1rem Figtree,sans-serif;border-radius:4px;padding:.8rem 1.3rem;border:2px solid var(--claro);background:#05060baa;color:var(--claro);cursor:pointer;text-decoration:none}
-.btn.cheio{background:var(--brasa);border-color:var(--brasa);color:var(--noite)}
-button[aria-pressed=true]{background:var(--claro);color:var(--noite)}
-.hora{margin-left:auto}
-.hora button{padding:.45rem .9rem;border-width:1px}
-#machado canvas{width:100%;height:auto;background:linear-gradient(#0d1426,#05060b);border-radius:8px;cursor:pointer;touch-action:manipulation;display:block;margin:1.5rem 0 1rem}
-.diario{background:var(--papel);color:var(--tinta)}
-.post{display:grid;grid-template-columns:7rem 1fr 18rem;gap:1.5rem;padding:2rem 0;border-top:1px solid #00e5ff2e;align-items:start}
-.post time{font-family:Syne,system-ui,sans-serif;color:#00e5ff}
-.post h3{font-size:1.6rem;margin-bottom:.5rem}
-.post img{border:1px solid #00e5ff66;box-shadow:0 8px 20px #0003;rotate:1.5deg}
-.post:nth-child(even) img{rotate:-1.5deg}
-.post a{color:#00e5ff;font-weight:700}
-@media(max-width:760px){.post{grid-template-columns:1fr;gap:.75rem}.hora{margin:0}}
-.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.5rem;margin-top:2rem}
-.fotos button{padding:0;border:0;position:relative;overflow:hidden}
-.fotos img{aspect-ratio:16/9;object-fit:cover;transition:scale .5s}
-.fotos button:hover img{scale:1.07}
-.fotos span{position:absolute;left:0;bottom:0;background:var(--noite);padding:.3rem .8rem;font-weight:500}
-dialog{margin:auto;border:0;padding:0;background:none;max-width:95vw}
-dialog::backdrop{background:#000d}
-footer{padding:2rem 0;opacity:.7;font-size:.9rem}
-h1,.titulo{font-size:clamp(3.2rem,11vw,8rem)}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
-.card{background:var(--mata);border-radius:8px;overflow:hidden;text-decoration:none;transition:translate .25s}
-.card[hidden]{display:none}
-.card:hover{translate:0 -6px}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.card div{padding:1.25rem}
-.card h3{font-size:1.5rem;margin-bottom:.4rem}
-.card b{display:block;color:var(--musgo);margin-top:.8rem}
-
-nav{position:sticky;top:0;z-index:5;background:var(--noite);border-bottom:1px solid #00e5ff2e}
-nav .w{display:flex;align-items:center;gap:.25rem;overflow-x:auto;white-space:nowrap}
-nav a{text-decoration:none;font-weight:500;padding:1rem .8rem;border-bottom:3px solid transparent}
-nav a:first-child{font-family:Syne,system-ui,sans-serif;margin-right:auto;padding-left:0}
-nav a[aria-current]{border-color:var(--brasa)}
-.aba{padding:3.5rem 0 5rem;min-height:80svh}
-.aba[hidden]{display:none}
-.eu{display:flex;gap:3rem;flex-wrap:wrap;align-items:center}
-.eu>div{flex:1;min-width:17rem}
-.eu p{font-size:1.25rem;max-width:32rem;margin:1.25rem 0 2rem}
-h1,.titulo{font-size:clamp(3.2rem,10vw,7rem)}
-.pastas{margin-top:3rem}
-.pastas a{font-size:1.1rem}
-.aba>.w>.grade{margin-top:2rem}
-.card small{display:block;color:var(--brasa);font-weight:700;margin-bottom:.4rem}
-.capa{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:1rem;font:2rem/1.1 Syne,system-ui,sans-serif;color:var(--musgo);background:repeating-linear-gradient(135deg,#10162a 0 14px,#0b0f1d 14px 28px)}
-.hero{min-height:calc(100svh - 60px);padding-top:2rem}
-
-h1,h2,h3{font-weight:800;letter-spacing:-.02em}
-h1,.titulo{font-size:clamp(2.6rem,7.5vw,5.2rem);background:linear-gradient(100deg,#fff 20%,var(--musgo) 50%,var(--roxo) 75%,#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 22px #00e5ff55);animation:brilho 6s linear infinite}
-@keyframes brilho{to{background-position:-250%}}
-#fundo{position:fixed;inset:0;width:100%;height:100%;background:none;border-radius:0;margin:0;z-index:-1;pointer-events:none}
-nav{background:#05060bcc;backdrop-filter:blur(12px)}
-nav a{transition:color .2s,text-shadow .2s}
-nav a:hover,nav a[aria-current]{color:var(--musgo);text-shadow:0 0 14px #00e5ff}
-nav a[aria-current]{box-shadow:0 8px 18px -10px #00e5ff}
-.btn,button{border-color:#00e5ff66;border-radius:12px;transition:box-shadow .25s,translate .25s}
-.btn:hover,button:hover{box-shadow:0 0 24px #00e5ff77;translate:0 -2px}
-.btn.cheio{box-shadow:0 0 28px #00e5ff66}
-button[aria-pressed=true]{background:var(--musgo);color:var(--noite)}
-.fotos button:hover{translate:none}
-.eu>.anel{flex:0 0 auto;min-width:0;padding:6px;border-radius:50%;background:conic-gradient(from var(--giro),#00e5ff,#7c5cff,#05060b,#00e5ff);animation:gira 5s linear infinite;box-shadow:0 0 70px #00e5ff55}
-@property --giro{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes gira{to{--giro:360deg}}
-.anel img{display:block;width:min(300px,62vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--noite)}
-.digita{color:var(--musgo);font:800 clamp(1.4rem,3.5vw,2.2rem) Syne,sans-serif;min-height:2.6em;margin-top:.75rem}
-.digita::after{content:'_';animation:pisca 1s steps(2) infinite}
-@keyframes pisca{to{opacity:0}}
-.pastas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
-.pastas a{display:flex;flex-direction:column;text-align:left;padding:1.25rem;background:#0d1019cc}
-.pastas span{font:800 3rem Syne,sans-serif;color:var(--musgo);text-shadow:0 0 18px #00e5ff99}
-.card{position:relative;border:1px solid #00e5ff26;transition:transform .15s,box-shadow .25s,border-color .25s;animation:sobe .5s backwards}
-.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px at var(--x,50%) var(--y,50%),#00e5ff33,transparent)}
-.card:hover{translate:none;border-color:var(--musgo);box-shadow:0 0 34px #00e5ff55}
-.card:hover::after{opacity:1}
-@keyframes sobe{from{opacity:0;translate:0 30px}}
-.diario{background:#090b13cc}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.aba h2{margin-top:1.5rem}
-.status{color:var(--musgo);font-weight:700}
-.sobre-p{max-width:44rem;margin:1rem 0 1.5rem;font-size:1.15rem}
-.sobre-p p{margin-bottom:.8rem}
-.aba[data-menu] .fotos{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1rem}
-.aba[data-menu] .fotos img{aspect-ratio:auto;border:1px solid #00e5ff44;border-radius:8px}
-.aba[data-menu] .fotos button{align-self:start}
-/* distribuição em telas grandes */
-html{font-size:clamp(16px,.45vw + 11px,19px)}
-.w{width:min(1440px,100% - clamp(2.5rem,8vw,12rem))}
-#inicio:not([hidden]){display:flex;align-items:center;min-height:calc(100svh - 64px);padding:2rem 0}
-.eu{justify-content:center;gap:clamp(2rem,7vw,8rem)}
-.eu>div:last-child{flex:0 1 40rem}
-.eu>.anel img{width:clamp(220px,24vw,400px)}
-.pastas{margin-top:clamp(2rem,7vh,5rem)}
-@media(min-width:760px){
-  .aba>.w>.grade{grid-template-columns:1fr 1fr;gap:2rem}
-  .grade>.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;align-items:center}
-  .card div{padding:1.75rem}
-}
-/* capa padrão */
-.capa{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;padding:1.5rem;text-align:center;border-bottom:3px solid var(--musgo);
-  background:radial-gradient(120% 90% at 50% 110%,#00e5ff2b,transparent 60%),radial-gradient(80% 70% at 100% 0,#7c5cff33,transparent),linear-gradient(#00e5ff12 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#00e5ff12 1px,transparent 1px) 0 0/28px 100%,#080a13}
-.capa small{margin:0;color:var(--musgo);font:700 .8rem Figtree,sans-serif;letter-spacing:.35em;text-transform:uppercase}
-.capa strong{font:800 clamp(1.5rem,2.6vw,2.4rem)/1.1 Syne,sans-serif;color:#fff;text-shadow:0 0 24px #00e5ff99}
-.capa.topo{aspect-ratio:auto;min-height:180px;border-radius:12px;margin-top:1.5rem}
-.capa.topo+h2,.card h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-.capa.topo~.status{margin-top:1.25rem}
-/* foto de cada projeto, no mesmo molde */
-.capa{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-end;align-items:flex-start;text-align:left}
-.capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border:0;z-index:-2;aspect-ratio:auto}
-.capa::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 45%,#05060bd9 76%,#05060bfa)}
-.card .capa,.capa.topo{padding:1.25rem 1.5rem}
-.card .capa strong{font-size:clamp(1.3rem,2vw,2rem);overflow-wrap:anywhere}
-.capa.topo{min-height:clamp(220px,34vw,420px)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
-<canvas id="fundo" aria-hidden="true"></canvas>
-<nav><div class="w"><a href="#inicio">Márcio Josué</a><a href="#jogos">Jogos</a><a href="#saas">SaaS</a><a href="#futebol">Futebol</a><a href="#sites">Sites</a><a href="#ferramentas">Ferramentas</a><a href="#videos">Vídeos</a></div></nav>
-<main>
-<section class="aba" id="inicio"><div class="w">
-  <div class="eu">
-    <div class="anel"><img src="https://github.com/mxrlind.png?size=440" alt="Márcio Josué"></div>
-    <div>
-      <h1>Márcio<br>Josué</h1>
-      <div class="digita" aria-label="Faço jogos, sistemas e sites"></div>
-      <p>Entre numa pasta e veja o que ando construindo. Tem coisa para jogar agora mesmo no navegador.</p>
-      <a class="btn" href="#jogos">Quero jogar</a>
-      <a class="btn cheio" href="https://github.com/mxrlind">Meu GitHub</a>
-      <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
-    </div>
-  </div>
-  <div class="linha pastas"><a class="btn" href="#jogos"><span></span>Jogos</a><a class="btn" href="#saas"><span></span>SaaS</a><a class="btn" href="#futebol"><span></span>Futebol</a><a class="btn" href="#sites"><span></span>Sites</a><a class="btn" href="#ferramentas"><span></span>Ferramentas</a><a class="btn" href="#videos"><span></span>Vídeos</a></div>
-</div></section>
-<section class="aba" id="jogos" hidden><div class="w"><h2>Jogos</h2><div class="grade"></div></div></section>
-<section class="aba" id="saas" hidden><div class="w"><h2>SaaS</h2><div class="grade"></div></div></section>
-<section class="aba" id="futebol" hidden><div class="w"><h2>Futebol</h2><div class="grade"></div></div></section>
-<section class="aba" id="sites" hidden><div class="w"><h2>Sites</h2><div class="grade"></div></div></section>
-<section class="aba" id="ferramentas" hidden><div class="w"><h2>Ferramentas</h2><div class="grade"></div></div></section>
-<section class="aba" id="videos" hidden><div class="w"><h2>Vídeos</h2><div class="grade"></div></div></section>
+<nav aria-label="Páginas do álbum"><div class="w">
+  <a class="marca" href="#inicio" aria-label="Márcio Josué, início">Márcio Josué</a>
+  <a href="#jogos" data-cor="jogos">Jogos</a>
+  <a href="#saas" data-cor="saas">SaaS</a>
+  <a href="#futebol" data-cor="futebol">Futebol</a>
+  <a href="#sites" data-cor="sites">Sites</a>
+  <a href="#ferramentas" data-cor="ferramentas">Ferramentas</a>
+  <a href="#videos" data-cor="videos">Vídeos</a>
+</div></nav>
 
-<div class="aba" id="floresta" hidden>
-<header class="hero">
-  <img class="on" src="img/dia.webp" alt="Pinheiro tombando numa floresta, captura do jogo">
-  <img src="img/anoitecer.webp" alt="Abrigo com fogueira ao anoitecer, captura do jogo">
-  <img src="img/inverno.webp" alt="Floresta nevando, captura do jogo">
-  <div class="w">
-    <h2 class="titulo">Floresta<br>Física</h2>
-    <p>Um jogo de sobrevivência onde pedras rolam, árvores tombam pelo próprio peso e abrigos desabam. Estou fazendo, e conto tudo aqui.</p>
-    <div class="linha">
-      <a class="btn cheio" href="#diario">Ler o diário</a>
-      <a class="btn" href="#machado">Derrubar uma árvore</a>
-      <div class="hora linha" role="group" aria-label="Momento da floresta">
-        <button aria-pressed="true">Dia</button><button aria-pressed="false">Anoitecer</button><button aria-pressed="false">Inverno</button>
+<main>
+<div class="tela" id="album">
+  <header class="capa" id="inicio"><div class="w">
+    <div class="capa-texto">
+      <h1 tabindex="-1">Márcio Josué</h1>
+      <p class="chamada">Faço jogos, sistemas e sites.</p>
+      <p>Este é o meu álbum de projetos. Cada figurinha é uma coisa que ando construindo, e algumas dá para jogar agora mesmo no navegador.</p>
+      <div class="linha">
+        <a class="btn cheio" href="#jogos">Quero jogar</a>
+        <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-  </div>
-</header>
+    <div class="craque">
+      <div class="fig">
+        <img src="https://github.com/mxrlind.png?size=440" width="440" height="440" alt="Foto de Márcio Josué sorrindo, de boné e óculos">
+        <span class="nome">Márcio Josué</span>
+      </div>
+      <button class="pacote" id="pacote"><span class="envelope" aria-hidden="true"><b>3</b>figurinhas</span><span class="rotulo">Abrir pacotinho</span></button>
+    </div>
+  </div></header>
 
-<main>
-<section id="machado"><div class="w">
-  <h2>Pegue o machado</h2>
-  <p>Uma amostra de brinquedo da ideia do jogo. Clique na árvore até ela cair.</p>
-  <canvas width="1000" height="420" aria-label="Árvore que pode ser derrubada"></canvas>
-  <div class="linha"><button id="golpe">Dar machadada</button><button id="replantar">Replantar</button><span id="aviso" aria-live="polite">4 golpes para cair.</span></div>
-</div></section>
+  <section class="pagina" id="jogos" data-cor="jogos"><h2>Jogos</h2></section>
+  <section class="pagina" id="saas" data-cor="saas"><h2>SaaS</h2></section>
+  <section class="pagina" id="futebol" data-cor="futebol"><h2>Futebol</h2></section>
+  <section class="pagina" id="sites" data-cor="sites"><h2>Sites</h2></section>
+  <section class="pagina" id="ferramentas" data-cor="ferramentas"><h2>Ferramentas</h2></section>
+  <section class="pagina" id="videos" data-cor="videos"><h2>Vídeos</h2></section>
+  <noscript><p class="w">Ative o JavaScript para ver as figurinhas, ou visite <a href="https://github.com/mxrlind">github.com/mxrlind</a>.</p></noscript>
+</div>
 
-<section class="diario" id="diario"><div class="w">
-  <h2>Diário de desenvolvimento</h2>
-  <p>O que mudou na floresta, do mais novo ao mais antigo.</p>
-  <div id="posts"></div>
-</div></section>
+<div class="tela" id="projeto" hidden></div>
 
-<section><div class="w">
-  <h2>Por dentro da mata</h2>
-  <p>Capturas reais do jogo em desenvolvimento. Clique para ampliar.</p>
-  <div class="fotos" id="fotos"></div>
-</div></section>
+<div class="tela" id="floresta" data-cor="jogos" hidden>
+  <header class="mata">
+    <img class="on" src="img/dia.webp" alt="Pinheiro tombando numa floresta, captura do jogo">
+    <img src="img/anoitecer.webp" alt="Abrigo com fogueira ao anoitecer, captura do jogo" loading="lazy">
+    <img src="img/inverno.webp" alt="Floresta nevando, captura do jogo" loading="lazy">
+    <div class="w">
+      <h1 tabindex="-1">Floresta Física</h1>
+      <p>Um jogo de sobrevivência onde pedras rolam, árvores tombam pelo próprio peso e abrigos desabam. Estou fazendo, e conto tudo aqui.</p>
+      <div class="linha">
+        <a class="btn cheio" href="#diario">Ler o diário</a>
+        <a class="btn" href="#machado">Derrubar uma árvore</a>
+        <div class="hora" role="group" aria-label="Momento da floresta">
+          <button aria-pressed="true">Dia</button><button aria-pressed="false">Anoitecer</button><button aria-pressed="false">Inverno</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <section id="machado" data-cor="ferramentas"><div class="w">
+    <h2>Pegue o machado</h2>
+    <p>Uma amostra de brinquedo da ideia do jogo. Clique na árvore até ela cair.</p>
+    <canvas width="1000" height="420" role="img" aria-label="Árvore que pode ser derrubada"></canvas>
+    <div class="linha"><button class="btn cheio" id="golpe">Dar machadada</button><button class="btn" id="replantar">Replantar</button><span id="aviso" aria-live="polite"></span></div>
+  </div></section>
+
+  <section id="diario"><div class="w">
+    <h2>Diário de desenvolvimento</h2>
+    <p>O que mudou na floresta, do mais novo ao mais antigo.</p>
+    <div id="posts"></div>
+  </div></section>
+
+  <section data-cor="jogos"><div class="w">
+    <h2>Por dentro da mata</h2>
+    <p>Capturas reais do jogo em desenvolvimento. Clique para ampliar.</p>
+    <div class="fotos" id="fotos"></div>
+    <p class="volta"><a class="btn" href="#jogos">← Voltar para o álbum</a></p>
+  </div></section>
 </div>
 </main>
-<footer><div class="w">Márcio Josué, 2026. <a href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a></div></footer>
-<dialog id="zoom"><form method="dialog"><button style="padding:0;border:0" aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
-<script src="diario.js?v=3"></script>
-<script src="projetos.js?v=4"></script>
-<script>
-const $=s=>document.querySelector(s), img=n=>`img/${n}.webp`;
+<footer><div class="w">
+  <p class="troca">Bora trocar figurinha?</p>
+  <div class="linha">
+    <a class="btn cheio" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Me chama no Instagram</a>
+    <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <small>Márcio Josué, 2026</small>
+</div></footer>
 
-const cenas=document.querySelectorAll('.hero img');
-document.querySelectorAll('.hora button').forEach((b,i,all)=>b.onclick=()=>{
-  all.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));
-  cenas.forEach((c,j)=>c.classList.toggle('on',i===j));
-});
+<dialog id="sorteio" aria-labelledby="sorteio-titulo">
+  <h2 id="sorteio-titulo">Olha o que saiu</h2>
+  <div class="tiradas"></div>
+  <form method="dialog" class="linha"><button class="btn cheio" type="button" id="outro" autofocus>Abrir outro</button><button class="btn">Fechar</button></form>
+</dialog>
+<dialog id="zoom" aria-label="Imagem ampliada"><form method="dialog"><button aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
-$('#posts').innerHTML=DIARIO.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?`<img src="${img(p.img)}" alt="" loading="lazy">`:''}</article>`).join('');
-
-$('#fotos').innerHTML=[['gelo','Lago congelado'],['matilha','A matilha à noite'],['urso','Urso na beira'],['cachoeira','Cachoeira'],['serraria','Serraria na roda d’água'],['tora','Árvore no chão'],['casa','Cabana de toras'],['ruina','Ruína'],['lago','Amanhecer']]
-  .map(([f,t])=>`<button><img src="${img(f)}" alt="${t}" loading="lazy"><span>${t}</span></button>`).join('');
-document.onclick=e=>{const b=e.target.closest('.fotos button');if(!b)return;const i=b.querySelector('img'),z=$('#zoom img');z.src=i.src;z.alt=i.alt;$('#zoom').showModal()};
-
-// Árvore: pêndulo invertido (aceleração cresce com o seno da inclinação), quica no chão.
-const cv=$('#machado canvas'),g=cv.getContext('2d'),chao=370;
-let golpes,ang,vel,quieta,rodando;
-function plantar(){golpes=0;ang=0;vel=0;quieta=false;$('#aviso').textContent='4 golpes para cair.';desenhar()}
-function desenhar(){
-  g.clearRect(0,0,1000,420);
-  g.fillStyle='#0f1a33';g.fillRect(0,chao,1000,50);
-  g.fillStyle='#6b4a2f';g.fillRect(408,chao-34,34,34);
-  g.save();g.translate(425,chao-34);g.rotate(ang);
-  g.fillStyle='#7a5434';g.fillRect(-17,-250,34,250);
-  g.fillStyle='#00b8d4';
-  for(const [y,l] of [[-120,95],[-180,78],[-235,60]]){g.beginPath();g.moveTo(-l,y);g.lineTo(0,y-100);g.lineTo(l,y);g.fill()}
-  if(golpes&&golpes<4){g.fillStyle='#e2b97f';g.beginPath();g.moveTo(17,-22);g.lineTo(17-golpes*8,-12);g.lineTo(17,-2);g.fill()}
-  g.restore();
-}
-function cair(){
-  const limite=Math.PI/2-.14;
-  vel+=.0009*Math.sin(ang+.05);ang+=vel;
-  if(ang>=limite){ang=limite;vel*=-.25;if(Math.abs(vel)<.004){quieta=true;$('#aviso').textContent='Madeira! A árvore caiu.'}}
-  desenhar();
-  rodando=quieta?0:requestAnimationFrame(cair);
-}
-function golpear(){
-  if(golpes>=4)return;
-  golpes++;
-  if(golpes<4){$('#aviso').textContent=`Faltam ${4-golpes}.`;ang=-.03;desenhar();setTimeout(()=>{if(golpes<4){ang=0;desenhar()}},90)}
-  else{$('#aviso').textContent='Está caindo…';cair()}
-}
-$('#golpe').onclick=cv.onclick=golpear;
-$('#replantar').onclick=()=>{cancelAnimationFrame(rodando);plantar()};
-plantar();
-
-// Cards e menu
-// capa padrão: a mesma para todo projeto
-function capa(p){return `<div class="capa" aria-hidden="true">${p.capa?`<img src="${img(p.capa)}" alt="">`:''}<small>${document.querySelector(`#${p.aba} h2`).textContent}</small><strong>${p.nome}</strong></div>`}
-document.querySelectorAll('.aba .grade').forEach(g=>{
-  const id=g.closest('.aba').id,lista=PROJETOS.filter(p=>p.aba===id&&(p.pct>70||p.destaque));
-  if(!lista.length){document.querySelectorAll(`a[href="#${id}"]`).forEach(x=>x.remove());return}
-  g.innerHTML=lista.map(p=>`<a class="card" href="${p.slug?'#p-'+p.slug:p.link}">${capa(p)}<div><small>${p.status}</small><h3>${p.nome}</h3><p>${p.txt}</p><b>${p.slug?'Ver o projeto':p.acao}</b></div></a>`).join('');
-  document.querySelector(`.pastas a[href="#${g.closest('.aba').id}"] span`).textContent=lista.length;
-});
-// uma página por projeto
-PROJETOS.filter(p=>p.slug).forEach(p=>$('main').insertAdjacentHTML('beforeend',`<section class="aba" id="p-${p.slug}" data-menu="${p.aba}" hidden><div class="w">
-  <p><a class="btn" href="#${p.aba}">← Voltar</a></p>
-  <div class="capa topo">${capa(p).slice(capa(p).indexOf('>')+1)}
-  <h2>${p.nome}</h2><p class="status">${p.status} · feito com ${p.tec}</p>
-  <div class="sobre-p">${p.sobre.map(t=>`<p>${t}</p>`).join('')}</div>
-  ${p.link?`<a class="btn cheio" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:'<p class="status">Ainda sem link público.</p>'}
-  <div class="fotos">${p.fotos.map((f,i)=>`<button><img src="${img(f)}" alt="${p.nome}, tela ${i+1}" loading="lazy"></button>`).join('')}</div>
-</div></section>`));
-function abrir(){
-  const alvo=document.getElementById(location.hash.slice(1))||$('#inicio');
-  const aba=alvo.closest('.aba')||$('#inicio');
-  document.querySelectorAll('.aba').forEach(s=>s.hidden=s!==aba);
-  const menu=aba.id==='floresta'?'jogos':aba.dataset.menu||aba.id;
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+menu));
-  alvo===aba?scrollTo({top:0,behavior:'instant'}):alvo.scrollIntoView();
-}
-addEventListener('hashchange',abrir);abrir();
-
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// texto que se digita
-const frases=['Faço jogos.','Faço sistemas.','Faço sites.','Derrubo árvores (no jogo).'],dg=$('.digita');
-let f=0,n=0,dir=1;
-(function digitar(){
-  if(calmo){dg.textContent='Faço jogos, sistemas e sites.';return}
-  n+=dir;dg.textContent=frases[f].slice(0,n);
-  let t=dir>0?70:35;
-  if(n===frases[f].length){dir=-1;t=1600}else if(!n){dir=1;f=(f+1)%frases.length}
-  setTimeout(digitar,t);
-})();
-// cards inclinam e acendem na direção do mouse
-if(!calmo&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{
-  c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');
-    c.style.transform=`perspective(800px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*8}deg)`};
-  c.onpointerleave=()=>c.style.transform='';
-});
-// fundo: pontos ligados que reagem ao mouse
-const fd=$('#fundo'),c2=fd.getContext('2d');let W,H,pts,mx=-999,my=-999;
-function medir(){W=fd.width=innerWidth;H=fd.height=innerHeight;
-  pts=Array.from({length:Math.min(90,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()*.4-.2,vy:Math.random()*.4-.2}));pintar()}
-function pintar(){
-  c2.clearRect(0,0,W,H);
-  pts.forEach((p,i)=>{
-    p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
-    c2.fillStyle='#00e5ff';c2.fillRect(p.x-1,p.y-1,2,2);
-    const liga=(x,y,max,cor)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<max){c2.strokeStyle=cor;c2.globalAlpha=1-d/max;c2.beginPath();c2.moveTo(p.x,p.y);c2.lineTo(x,y);c2.stroke();c2.globalAlpha=1}};
-    for(let j=i+1;j<pts.length;j++)liga(pts[j].x,pts[j].y,110,'#00e5ff44');
-    liga(mx,my,220,'#7c5cff');
-  });
-}
-addEventListener('resize',medir);medir();
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-if(!calmo)(function animar(){pintar();requestAnimationFrame(animar)})();
-
-</script>
+<script src="diario.js?v=4"></script>
+<script src="projetos.js?v=5"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
