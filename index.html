@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Márcio Josué · jogos, sistemas e sites</title>
-<meta name="description" content="O álbum de projetos de Márcio Josué: jogos, sistemas, futebol e sites, com telas, explicação e links.">
+<meta name="description" content="Os projetos de Márcio Josué: jogos, sistemas, futebol e sites, com telas, explicação e links.">
 <meta name="theme-color" content="#17123a">
 <meta property="og:title" content="Márcio Josué · jogos, sistemas e sites">
-<meta property="og:description" content="O álbum com os projetos que ando construindo, com telas, explicação e links.">
+<meta property="og:description" content="Os projetos que ando construindo, com telas, explicação e links.">
 <meta property="og:image" content="https://mxrlind.github.io/img/dia.webp">
 <meta property="og:url" content="https://mxrlind.github.io/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
-<nav aria-label="Páginas do álbum"><div class="w">
+<nav aria-label="Categorias"><div class="w">
   <a class="marca" href="#inicio" aria-label="Márcio Josué, início">Márcio Josué</a>
   <a href="#jogos" data-cor="jogos">Jogos</a>
   <a href="#saas" data-cor="saas">SaaS</a>
@@ -28,26 +28,32 @@
 </div></nav>
 
 <main>
-<div class="tela" id="album">
-  <header class="capa" id="inicio"><canvas id="campo" aria-hidden="true"></canvas><div class="w">
-    <div class="capa-texto">
-      <h1 tabindex="-1">Márcio Josué</h1>
-      <p class="chamada">Faço jogos, sistemas e sites.</p>
-      <p>Este é o meu álbum de projetos. Cada figurinha é uma coisa que ando construindo, e algumas dá para jogar agora mesmo no navegador.</p>
+<div class="tela" id="lista">
+  <header class="capa" id="inicio">
+    <canvas id="atras" aria-hidden="true"></canvas>
+    <h1 tabindex="-1">Márcio Josué</h1>
+    <canvas id="frente" aria-hidden="true"></canvas>
+    <div class="capa-pe"><div class="w">
+      <img src="https://github.com/mxrlind.png?size=440" width="440" height="440" alt="Foto de Márcio Josué sorrindo, de boné e óculos">
+      <div>
+        <p class="chamada">Faço jogos, sistemas e sites.</p>
+        <p>Cada mundo é um projeto meu. Quanto maior, mais avançado. Clique em um para chegar perto.</p>
+      </div>
       <div class="linha">
-        <a class="btn cheio" href="#jogos">Quero jogar</a>
+        <button class="btn cheio" id="visitar">Explorar os mundos</button>
         <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
       </div>
-    </div>
-    <div class="craque">
-      <div class="fig">
-        <img src="https://github.com/mxrlind.png?size=440" width="440" height="440" alt="Foto de Márcio Josué sorrindo, de boné e óculos">
-        <span class="nome">Márcio Josué</span>
-      </div>
-      <button class="pacote" id="pacote"><span class="envelope" aria-hidden="true"><b>3</b>figurinhas</span><span class="rotulo">Abrir pacotinho</span></button>
-    </div>
-  </div></header>
+    </div></div>
+    <section id="painel" aria-labelledby="painel-nome" hidden>
+      <p class="estado"></p>
+      <h2 id="painel-nome" tabindex="-1"></h2>
+      <p class="txt"></p>
+      <p class="dica"></p>
+      <div class="linha"><a class="btn cheio" id="entrar" href="#jogos"></a><button class="btn" id="afastar">Voltar ao universo</button></div>
+      <div class="linha"><button class="btn" id="anterior" aria-label="Mundo anterior">←</button><button class="btn" id="proximo" aria-label="Próximo mundo">→</button></div>
+    </section>
+  </header>
 
   <section class="pagina" id="jogos" data-cor="jogos"><h2>Jogos</h2></section>
   <section class="pagina" id="saas" data-cor="saas"><h2>SaaS</h2></section>
@@ -55,7 +61,7 @@
   <section class="pagina" id="sites" data-cor="sites"><h2>Sites</h2></section>
   <section class="pagina" id="ferramentas" data-cor="ferramentas"><h2>Ferramentas</h2></section>
   <section class="pagina" id="videos" data-cor="videos"><h2>Vídeos</h2></section>
-  <noscript><p class="w">Ative o JavaScript para ver as figurinhas, ou visite <a href="https://github.com/mxrlind">github.com/mxrlind</a>.</p></noscript>
+  <noscript><p class="w">Ative o JavaScript para ver os projetos, ou visite <a href="https://github.com/mxrlind">github.com/mxrlind</a>.</p></noscript>
 </div>
 
 <div class="tela" id="projeto" hidden></div>
@@ -95,13 +101,13 @@
     <h2>Por dentro da mata</h2>
     <p>Capturas reais do jogo em desenvolvimento. Clique para ampliar.</p>
     <div class="fotos" id="fotos"></div>
-    <p class="volta"><a class="btn" href="#jogos">← Voltar para o álbum</a></p>
+    <p class="volta"><a class="btn" href="#jogos">← Voltar para os projetos</a></p>
   </div></section>
 </div>
 </main>
 
 <footer><div class="w">
-  <p class="troca">Bora trocar figurinha?</p>
+  <p class="troca">Bora conversar?</p>
   <div class="linha">
     <a class="btn cheio" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Me chama no Instagram</a>
     <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
@@ -109,15 +115,11 @@
   <small>Márcio Josué, 2026</small>
 </div></footer>
 
-<dialog id="sorteio" aria-labelledby="sorteio-titulo">
-  <h2 id="sorteio-titulo">Olha o que saiu</h2>
-  <div class="tiradas"></div>
-  <form method="dialog" class="linha"><button class="btn cheio" type="button" id="outro" autofocus>Abrir outro</button><button class="btn">Fechar</button></form>
-</dialog>
 <dialog id="zoom" aria-label="Imagem ampliada"><form method="dialog"><button aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
 <script src="diario.js?v=4"></script>
-<script src="projetos.js?v=5"></script>
-<script src="app.js?v=2"></script>
+<script src="projetos.js?v=7"></script>
+<script src="app.js?v=4"></script>
+<script src="universo.js?v=1"></script>
 </body>
 </html>
