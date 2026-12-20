@@ -16,6 +16,15 @@ $$('.pagina').forEach(pag=>{
   pag.innerHTML+=daqui.map(item).join('');
 });
 
+// ---------- Sobre: cada tecnologia aponta para os projetos que a usam (campo `usa`) ----------
+const junta=new Intl.ListFormat('pt-BR'), usos=new Map();
+for(const t of new Set(visiveis.flatMap(p=>p.usa||[]))){
+  const ps=visiveis.filter(p=>p.usa?.includes(t)), chave=ps.map(p=>p.nome).join(); // usadas nos mesmos projetos ficam na mesma linha
+  usos.has(chave)?usos.get(chave).ts.push(t):usos.set(chave,{ts:[t],ps});
+}
+$('#tecnologias').innerHTML=[...usos.values()].sort((a,b)=>b.ps.length-a.ps.length)
+  .map(({ts,ps})=>`<div><dt>${junta.format(ts)}</dt><dd>${ps.map(p=>`<a href="${p.slug?`#p-${p.slug}`:p.link}"><i data-cor="${p.aba}"></i>${p.nome}</a>`).join('')}</dd></div>`).join('');
+
 // ---------- Página de cada projeto ----------
 function mostrarProjeto(p){
   const comPagina=visiveis.filter(x=>x.slug), prox=comPagina[(comPagina.indexOf(p)+1)%comPagina.length];
@@ -55,7 +64,7 @@ function abrir(clicou){
   telaAtual=tela;hashAtual=hash;
 }
 const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id)}),{rootMargin:'-45% 0px -54%'});
-$$('#inicio,.pagina').forEach(s=>olho.observe(s));
+$$('#inicio,.pagina,#sobre').forEach(s=>olho.observe(s));
 
 // Fade entre telas; a foto do projeto voa da lista para a página dela e volta.
 const fotoDe=hash=>[...$$('a.item')].find(a=>a.hash==='#'+hash&&a.getClientRects().length)?.querySelector('.foto');
