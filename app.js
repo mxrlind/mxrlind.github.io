@@ -9,13 +9,21 @@ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- Projetos ----------
 // quem aparece na lista, na ordem das páginas
 const visiveis=[...$$('.pagina')].flatMap(pag=>PROJETOS.filter(p=>p.aba===pag.id&&(p.pct>70||p.destaque)));
-const foto=p=>`<span class="foto">${figura(p.capa)}</span>`;
-const item=p=>`<a class="item${p.destaque?' grande':''}" href="${p.slug?`#p-${p.slug}`:p.link}">
+const foto=p=>`<span class="foto">${figura(p.capa)}</span>`, rota=p=>p.slug?`#p-${p.slug}`:p.link;
+const item=p=>`<a class="item${p.destaque?' grande':''}" href="${rota(p)}">
   <span class="texto"><span class="estado">${p.status}</span><h3>${p.nome}</h3><span class="txt">${p.txt}</span></span>${foto(p)}</a>`;
+// capa: os mesmos projetos numa faixa que não acaba; a segunda volta é só a emenda, fora do teclado e do leitor de tela
+const naFaixa=p=>`<a class="cartao" href="${rota(p)}" data-cor="${p.aba}">${foto(p)}<span class="nome">${p.nome}</span></a>`;
+$('.faixa').innerHTML=`<div>${visiveis.map(naFaixa).join('')}</div><div inert>${visiveis.map(naFaixa).join('')}</div>`;
+// teclado: projeto com foco fora da tela faz a faixa andar até ele
+$('.esteira').addEventListener('focusin',e=>{
+  const r=e.target.getBoundingClientRect(), a=$('.faixa').getAnimations()[0];
+  if(a&&(r.left<0||r.right>innerWidth))a.currentTime=Math.max(0,e.target.offsetLeft-innerWidth*.05)/$('.faixa').scrollWidth*2*a.effect.getTiming().duration;
+});
 
 $$('.pagina').forEach(pag=>{
   const daqui=visiveis.filter(p=>p.aba===pag.id);
-  if(!daqui.length){$$(`a[href="#${pag.id}"]`).forEach(a=>a.remove());pag.remove();return}
+  if(!daqui.length){$$(`a[href="#${pag.id}"]`).forEach(a=>a.closest('.frase')?a.replaceWith(a.textContent):a.remove());pag.remove();return}
   pag.style.setProperty('--antes',getComputedStyle(pag.previousElementSibling).getPropertyValue('--fundo'));
   pag.innerHTML+=daqui.map(item).join('');
 });
@@ -27,7 +35,7 @@ for(const t of new Set(visiveis.flatMap(p=>p.usa||[]))){
   usos.has(chave)?usos.get(chave).ts.push(t):usos.set(chave,{ts:[t],ps});
 }
 $('#tecnologias').innerHTML=[...usos.values()].sort((a,b)=>b.ps.length-a.ps.length)
-  .map(({ts,ps})=>`<div><dt>${junta.format(ts)}</dt><dd>${ps.map(p=>`<a href="${p.slug?`#p-${p.slug}`:p.link}"><i data-cor="${p.aba}"></i>${p.nome}</a>`).join('')}</dd></div>`).join('');
+  .map(({ts,ps})=>`<div><dt>${junta.format(ts)}</dt><dd>${ps.map(p=>`<a href="${rota(p)}"><i data-cor="${p.aba}"></i>${p.nome}</a>`).join('')}</dd></div>`).join('');
 
 // ---------- Página de cada projeto ----------
 function mostrarProjeto(p){
@@ -54,8 +62,10 @@ function abrir(clicou){
   if(!alvo?.closest('.tela'))alvo=$('#inicio');
   const tela=alvo.closest('.tela'), primeira=!telaAtual, mudou=tela!==telaAtual;
   $$('dialog[open]').forEach(d=>d.close());
-  if(mudou&&telaAtual?.id==='lista')saida={hash:hashAtual,y:scrollY};
+  const faixa=()=>$('.faixa').getAnimations()[0]; // escondida, a faixa recomeça do zero; na volta ela continua de onde a pessoa saiu
+  if(mudou&&telaAtual?.id==='lista')saida={hash:hashAtual,y:scrollY,t:faixa()?.currentTime};
   $$('.tela').forEach(t=>t.hidden=t!==tela);
+  if(mudou&&tela.id==='lista'&&saida.t&&faixa())faixa().currentTime=saida.t;
   if(mudou||p||clicou){
     const volta=mudou&&!primeira&&tela.id==='lista'&&hash===saida.hash;
     const cartao=mudou&&clicou==='voltar'&&tela.id==='lista'&&fotoDe(hashAtual); // "Voltar para os projetos" devolve ao card de onde a pessoa saiu
@@ -65,18 +75,20 @@ function abrir(clicou){
     else alvo.scrollIntoView({behavior:'instant'});
     if(!primeira&&tela.id!=='lista')tela.querySelector('h1').focus({preventScroll:true});
   }
-  if(tela.id!=='lista')marcar(p?p.aba:'jogos');else if(primeira)marcar(alvo.id);
+  if(tela.id!=='lista'){marcar(p?p.aba:'jogos');$('.capa').classList.remove('entra')} // a entrada da capa só roda na primeira vez
+  else if(primeira)marcar(alvo.id);
   document.title=p?`${p.nome} · Márcio Josué`:tela.id==='floresta'?'Floresta Física · Márcio Josué':tituloBase;
   telaAtual=tela;hashAtual=hash;history.scrollRestoration='auto';
 }
 const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id)}),{rootMargin:'-45% 0px -54%'});
 $$('#inicio,.pagina,#sobre').forEach(s=>olho.observe(s));
 
-// Fade entre telas; a foto do projeto voa da lista para a página dela e volta.
+// Fade entre telas; a foto do projeto voa do card que está na tela (lista ou faixa da capa) para a página dele e volta.
 const fotoDe=hash=>[...$$('a.item')].find(a=>a.hash==='#'+hash&&a.getClientRects().length)?.querySelector('.foto');
+const naTela=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
 function transitar(fn,indo){
   if(calmo||!document.startViewTransition)return fn();
-  const vindo=hashAtual, nomeadas=[], nomear=hash=>{const f=hash.startsWith('p-')&&fotoDe(hash);if(f){f.style.viewTransitionName='foto';nomeadas.push(f)}};
+  const vindo=hashAtual, nomeadas=[], nomear=hash=>{const f=hash.startsWith('p-')&&[...$$(`[href="#${hash}"] .foto`)].find(naTela);if(f){f.style.viewTransitionName='foto';nomeadas.push(f)}};
   const limpar=()=>nomeadas.splice(0).forEach(f=>f.style.viewTransitionName='');
   nomear(indo);
   const t=document.startViewTransition(()=>{limpar();fn();nomear(vindo)});

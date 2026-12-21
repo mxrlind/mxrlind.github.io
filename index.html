@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=9">
 </head>
 <body>
 <nav aria-label="Categorias"><div class="w">
@@ -30,30 +30,21 @@
 
 <main>
 <div class="tela" id="lista">
-  <header class="capa" id="inicio">
-    <canvas id="atras" aria-hidden="true"></canvas>
-    <h1 tabindex="-1">Márcio Josué</h1>
-    <canvas id="frente" aria-hidden="true"></canvas>
-    <div class="capa-pe"><div class="w">
-      <img src="https://github.com/mxrlind.png?size=440" width="440" height="440" alt="Foto de Márcio Josué sorrindo, de boné e óculos">
-      <div>
-        <p class="chamada">Faço jogos, sistemas e sites.</p>
-        <p>Cada mundo é um projeto meu. Quanto maior, mais avançado. Clique em um para chegar perto.</p>
+  <header class="capa entra" id="inicio">
+    <div class="w">
+      <h1 tabindex="-1">Márcio Josué</h1>
+      <p class="frase">Faço <a href="#jogos" data-cor="jogos">jogos</a>, <a href="#saas" data-cor="saas">sistemas</a> e <a href="#sites" data-cor="sites">sites</a>, de&nbsp;preferência com <a href="#futebol" data-cor="futebol">futebol</a> no meio.</p>
+      <div class="capa-pe">
+        <img src="https://github.com/mxrlind.png?size=440" width="440" height="440" alt="Foto de Márcio Josué sorrindo, de boné e óculos">
+        <p>Aqui estão os projetos que ando construindo. Alguns dá para jogar ou usar agora mesmo.</p>
+        <div class="linha">
+          <a class="btn cheio" href="#jogos">Ver os projetos</a>
+          <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
+        </div>
       </div>
-      <div class="linha">
-        <button class="btn cheio" id="visitar">Explorar os mundos</button>
-        <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div></div>
-    <section id="painel" aria-labelledby="painel-nome" hidden>
-      <p class="estado"></p>
-      <h2 id="painel-nome" tabindex="-1"></h2>
-      <p class="txt"></p>
-      <p class="dica"></p>
-      <div class="linha"><a class="btn cheio" id="entrar" href="#jogos"></a><button class="btn" id="afastar">Voltar ao universo</button></div>
-      <div class="linha"><button class="btn" id="anterior" aria-label="Mundo anterior">←</button><button class="btn" id="proximo" aria-label="Próximo mundo">→</button></div>
-    </section>
+    </div>
+    <div class="esteira"><div class="faixa"></div></div>
   </header>
 
   <section class="pagina" id="jogos" data-cor="jogos"><h2>Jogos</h2></section>
@@ -70,7 +61,7 @@
         <p class="chamada">Sou o Márcio Josué. Tenho uma ideia, monto e coloco para funcionar.</p>
         <p>Vale jogo que roda no navegador, programa de loja que funciona sem internet e painel que uso no meu dia a dia.</p>
         <p>Futebol sempre dá um jeito de entrar: no simulador de técnico, no painel de análise, na prancheta tática e até num estádio inteiro.</p>
-        <p>Este site também foi feito do zero, sem modelo pronto. Os planetas lá de cima são só JavaScript.</p>
+        <p>Este site também foi feito do zero, sem modelo pronto.</p>
       </div>
     </div>
     <h3>Com o que eu faço</h3>
@@ -133,8 +124,7 @@
 <dialog id="zoom" closedby="any" aria-label="Imagem ampliada"><form method="dialog"><button aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
 <script src="diario.js?v=4"></script>
-<script src="projetos.js?v=8"></script>
-<script src="app.js?v=7"></script>
-<script src="universo.js?v=2"></script>
+<script src="projetos.js?v=9"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
