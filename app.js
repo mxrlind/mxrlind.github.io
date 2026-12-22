@@ -125,6 +125,16 @@ document.addEventListener('click',e=>{
   z.alt=i.alt||b.textContent;$('#zoom').showModal();
 });
 
+// Analytics: clique em projeto (cartão, item da lista ou link da ficha) vai para o dataLayer do GTM
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(!a)return;
+  const externo=a.target==='_blank';
+  if(!externo&&!a.closest('.item,.cartao,#projeto'))return;
+  window.dataLayer=window.dataLayer||[];
+  dataLayer.push({event:'clique_projeto',texto:a.textContent.trim().slice(0,80),destino:a.href,tipo:externo?'externo':'interno'});
+});
+
 // Árvore: pêndulo invertido (aceleração cresce com o seno da inclinação), quica no chão.
 const cv=$('#machado canvas'), g=cv.getContext('2d'), chao=370, GOLPES=4, PASSO=1000/60;
 let golpes,ang,vel,quieta,rodando,antes,sobra;
