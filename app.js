@@ -37,6 +37,9 @@ for(const t of new Set(visiveis.flatMap(p=>p.usa||[]))){
 $('#tecnologias').innerHTML=[...usos.values()].sort((a,b)=>b.ps.length-a.ps.length)
   .map(({ts,ps})=>`<div><dt>${junta.format(ts)}</dt><dd>${ps.map(p=>`<a href="${rota(p)}"><i data-cor="${p.aba}"></i>${p.nome}</a>`).join('')}</dd></div>`).join('');
 
+// ---------- Diário: o mesmo desenho na Floresta e na página de cada jogo ----------
+const posts=lista=>lista.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?figura(p.img):''}</article>`).join('');
+
 // ---------- Página de cada projeto ----------
 function mostrarProjeto(p){
   const comPagina=visiveis.filter(x=>x.slug), prox=comPagina[(comPagina.indexOf(p)+1)%comPagina.length];
@@ -47,8 +50,11 @@ function mostrarProjeto(p){
       <h1 tabindex="-1">${p.nome}</h1><p class="status">${p.status} · feito com ${p.tec}</p>
       ${p.sobre.map(t=>`<p>${t}</p>`).join('')}
       ${p.link?`<a class="btn cheio" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:'<p class="status">Ainda sem link público.</p>'}
+      ${p.exe?`<a class="btn" href="${p.exe}">Baixar para Windows</a>`:''}
+      ${p.nota?`<p class="status">${p.nota}</p>`:''}
     </div></div>
     <div class="fotos">${p.fotos.map((f,i)=>`<button>${figura(f,`${p.nome}, tela ${i+1}`)}</button>`).join('')}</div>
+    ${DIARIO[p.slug]?`<div class="diario"><h2>Diário de desenvolvimento</h2>${posts(DIARIO[p.slug])}</div>`:''}
     <p class="volta"><a class="btn" href="#p-${prox.slug}">Próximo projeto: ${prox.nome} →</a></p></div>`;
 }
 
@@ -115,7 +121,7 @@ $$('.hora button').forEach((b,i,todos)=>b.onclick=()=>{
   todos.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));
   cenas.forEach((c,j)=>c.classList.toggle('on',i===j));
 });
-$('#posts').innerHTML=DIARIO.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?figura(p.img):''}</article>`).join('');
+$('#posts').innerHTML=posts(DIARIO.floresta);
 $('#fotos').innerHTML=[['gelo','Lago congelado'],['matilha','A matilha à noite'],['urso','Urso na beira'],['cachoeira','Cachoeira'],['serraria','Serraria na roda d’água'],['tora','Árvore no chão'],['casa','Cabana de toras'],['ruina','Ruína'],['lago','Amanhecer']]
   .map(([f,t])=>`<button>${figura(f)}<span>${t}</span></button>`).join('');
 document.addEventListener('click',e=>{

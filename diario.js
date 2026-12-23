@@ -1,6 +1,7 @@
-// Para publicar um post novo: copie um bloco, cole no TOPO e troque o texto. Só isso.
+// Um diário por jogo (a chave é o slug do projeto). Post novo: copie um bloco, cole no TOPO da lista do jogo e troque o texto.
 // img é opcional (arquivo .webp em img/). Vídeo: suba no YouTube e ponha o link em video.
-window.DIARIO = [
+window.DIARIO = {
+floresta: [
   { data: '17/12/2026', titulo: 'Mais leve, e as máquinas se revelam no mundo', img: 'serraria',
     texto: 'Os modelos pesados agora só aparecem de perto. Na qualidade alta, o verão foi de 66 para 92 quadros por segundo no meu PC. E as receitas das máquinas passaram a aparecer pelo mundo: beira de rio com correnteza sugere uma roda d’água.' },
   { data: '14/12/2026', titulo: 'Da árvore em pé à tábua pronta', img: 'carrinho',
@@ -13,4 +14,33 @@ window.DIARIO = [
     texto: 'O mundo agora é gerado a partir de uma semente: lago, toca e relevo mudam a cada nova partida.' },
   { data: '21/11/2026', titulo: 'A primeira árvore', img: 'lago',
     texto: 'Começo do projeto. A ideia: uma floresta onde as pedras rolam, as árvores tombam pelo próprio peso e os abrigos podem desabar.' },
-];
+],
+beira: [
+  { data: '23/12/2026', titulo: 'Interface nova do começo ao fim',
+    texto: 'As 22 telas soltas viraram 7 áreas, o jogo veste a cor do seu clube e ganhou tema claro e escuro. No celular, as tabelas não cortam mais.' },
+  { data: '22/12/2026', titulo: 'Auditoria e motor recalibrado',
+    texto: 'Time com um a menos passou a sofrer, dá para perder um reforço para outro clube e entraram a Copa do Brasil e a Libertadores em mata-mata.' },
+  { data: '19/11/2026', titulo: 'Clubes e elencos reais',
+    texto: 'O universo inventado saiu. A carreira começa escolhendo país, liga e time.' },
+  { data: '10/11/2026', titulo: 'Seleções, bastidores e bola parada',
+    texto: 'Entraram datas FIFA, agentes, redes sociais, árbitro, clima e um editor de bolas paradas.' },
+  { data: '07/11/2026', titulo: 'Clube vivo e vestiário',
+    texto: 'Torcida, ingresso, obras e patrocínio passaram a contar, e os jogadores ganharam personalidade.' },
+  { data: '30/10/2026', titulo: 'Primeira versão jogável',
+    texto: 'Carreira, tática, partida 2D ao vivo, mercado, olheiros e jogo salvo.' },
+],
+aventureiro: [
+  { data: '22/09/2026', titulo: 'Primeira versão publicada',
+    texto: 'O jogo foi para o ar e dá para jogar direto no navegador.' },
+],
+idle: [
+  { data: '21/09/2026', titulo: 'Revisão geral',
+    texto: 'Correções na Bolsa, na importação do save e nas metas do dia, e menos trabalho da tela a cada atualização.' },
+  { data: '30/08/2026', titulo: 'Combate e telas refeitos',
+    texto: 'O combate ficou viável, as telas ficaram legíveis e a Base ganhou corpo.' },
+  { data: '07/07/2026', titulo: 'Campo de batalha',
+    texto: 'Entraram o campo de batalha, as classes de heróis e a bolsa de cartas.' },
+  { data: '05/07/2026', titulo: 'Começo do projeto',
+    texto: 'Primeira versão no ar, já com arte própria no lugar dos emojis de inimigos.' },
+],
+};
