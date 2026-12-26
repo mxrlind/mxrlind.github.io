@@ -34,6 +34,10 @@ aventureiro: [
     texto: 'O jogo foi para o ar e dá para jogar direto no navegador.' },
 ],
 idle: [
+  { data: '26/12/2026', titulo: 'Telas refeitas', img: 'd_idle_0',
+    texto: 'As caixas de história davam vontade de pular. Agora são cenas de tela cheia, com três frases no máximo. A batalha mostra quanto falta para derrubar o próximo chefe, os heróis e mascotes viraram cartas com retrato e as 14 abas foram agrupadas em cinco.' },
+  { data: '26/12/2026', titulo: 'Sem emojis e pronto para o celular', img: 'd_idle_2',
+    texto: 'Troquei os emojis por 163 ícones pintados. O fim das telas não fica mais cortado no celular, dá para jogar com ele deitado e todos os números estão em português. Se o save estragar, o jogo volta para a última cópia boa.' },
   { data: '26/12/2026', titulo: 'A Guilda abre as portas', img: 'd_idle_3',
     texto: 'O “em breve” da última fase virou a Guilda. Você escolhe um entre três estandartes, cada um com um bônus permanente, e manda os heróis da reserva em cinco expedições, de 15 minutos a 8 horas. Elas correm com o jogo fechado e são pagas com Energia, que antes só acumulava.' },
   { data: '26/12/2026', titulo: 'O ouro parou de explodir',
