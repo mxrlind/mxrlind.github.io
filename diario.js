@@ -34,6 +34,10 @@ aventureiro: [
     texto: 'O jogo foi para o ar e dá para jogar direto no navegador.' },
 ],
 idle: [
+  { data: '26/12/2026', titulo: 'A Guilda abre as portas', img: 'd_idle_3',
+    texto: 'O “em breve” da última fase virou a Guilda. Você escolhe um entre três estandartes, cada um com um bônus permanente, e manda os heróis da reserva em cinco expedições, de 15 minutos a 8 horas. Elas correm com o jogo fechado e são pagas com Energia, que antes só acumulava.' },
+  { data: '26/12/2026', titulo: 'O ouro parou de explodir',
+    texto: 'A sala Mercado crescia sem limite: numa simulação de 80 minutos, o ouro chegava a um número de 246 algarismos. Agora ela no máximo dobra a produção dos geradores. Também reorganizei o código inteiro, um arquivo por sistema, pus um ponto dourado nas abas com algo para fazer e arrumei as abas no celular.' },
   { data: '21/09/2026', titulo: 'Revisão geral',
     texto: 'Correções na Bolsa, na importação do save e nas metas do dia, e menos trabalho da tela a cada atualização.' },
   { data: '30/08/2026', titulo: 'Combate e telas refeitos',
