@@ -7,49 +7,39 @@ addEventListener('error',e=>{if(e.target.matches?.('picture img'))e.target.previ
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ---------- Projetos ----------
-// quem aparece na lista, na ordem das páginas
-const visiveis=[...$$('.pagina')].flatMap(pag=>PROJETOS.filter(p=>p.aba===pag.id&&(p.pct>70||p.destaque)));
-const foto=p=>`<span class="foto">${figura(p.capa)}</span>`, rota=p=>p.slug?`#p-${p.slug}`:p.link;
-const item=p=>`<a class="item${p.destaque?' grande':''}" href="${rota(p)}">
-  <span class="texto"><span class="estado">${p.status}</span><h3>${p.nome}</h3><span class="txt">${p.txt}</span></span>${foto(p)}</a>`;
-// capa: os mesmos projetos numa faixa que não acaba; a segunda volta é só a emenda, fora do teclado e do leitor de tela
-const naFaixa=p=>`<a class="cartao" href="${rota(p)}" data-cor="${p.aba}">${foto(p)}<span class="nome">${p.nome}</span></a>`;
-$('.faixa').innerHTML=`<div>${visiveis.map(naFaixa).join('')}</div><div inert>${visiveis.map(naFaixa).join('')}</div>`;
-// teclado: projeto com foco fora da tela faz a faixa andar até ele
-$('.esteira').addEventListener('focusin',e=>{
-  const r=e.target.getBoundingClientRect(), a=$('.faixa').getAnimations()[0];
-  if(a&&(r.left<0||r.right>innerWidth))a.currentTime=Math.max(0,e.target.offsetLeft-innerWidth*.05)/$('.faixa').scrollWidth*2*a.effect.getTiming().duration;
-});
+// quem aparece, na ordem das vitrines (sites e sistemas na página inicial, jogos na tela deles)
+const visiveis=['sites','sistemas','jogos'].flatMap(aba=>PROJETOS.filter(p=>p.aba===aba&&(p.pct>70||p.destaque)));
+const ehJogo=p=>p.aba==='jogos', rota=p=>p.slug?`#p-${p.slug}`:p.link;
+// painel na cor do projeto, com a tela do computador e, quando há, a do celular por cima; jogo ocupa o painel todo
+const foto=p=>`<span class="foto${ehJogo(p)?' cheia':''}" style="--cor:${p.cor||'var(--tinta)'}">${figura(p.capa)}${p.cel?`<span class="cel">${figura(p.cel)}</span>`:''}</span>`;
+const item=p=>`<a class="item${p.grande?' grande':''}" href="${rota(p)}">${foto(p)}<span class="texto"><h3>${p.nome}</h3><span class="txt">${p.txt}</span><span class="estado">${p.status}</span></span></a>`;
+$$('.vitrine').forEach(v=>{const aba=v.closest('[id]').id;v.innerHTML=visiveis.filter(p=>p.aba===aba).map(item).join('')});
+$('.vitrine img').loading='eager'; // a primeira tela aparece logo ao abrir o site
 
-$$('.pagina').forEach(pag=>{
-  const daqui=visiveis.filter(p=>p.aba===pag.id);
-  if(!daqui.length){$$(`a[href="#${pag.id}"]`).forEach(a=>a.closest('.frase')?a.replaceWith(a.textContent):a.remove());pag.remove();return}
-  pag.style.setProperty('--antes',getComputedStyle(pag.previousElementSibling).getPropertyValue('--fundo'));
-  pag.innerHTML+=daqui.map(item).join('');
-});
-
-// ---------- Sobre: cada tecnologia aponta para os projetos que a usam (campo `usa`) ----------
-const junta=new Intl.ListFormat('pt-BR'), usos=new Map();
-for(const t of new Set(visiveis.flatMap(p=>p.usa||[]))){
-  const ps=visiveis.filter(p=>p.usa?.includes(t)), chave=ps.map(p=>p.nome).join(); // usadas nos mesmos projetos ficam na mesma linha
-  usos.has(chave)?usos.get(chave).ts.push(t):usos.set(chave,{ts:[t],ps});
-}
-$('#tecnologias').innerHTML=[...usos.values()].sort((a,b)=>b.ps.length-a.ps.length)
-  .map(({ts,ps})=>`<div><dt>${junta.format(ts)}</dt><dd>${ps.map(p=>`<a href="${rota(p)}"><i data-cor="${p.aba}"></i>${p.nome}</a>`).join('')}</dd></div>`).join('');
+// ---------- Sobre: as tecnologias dos trabalhos (campo `usa`) ----------
+$('#tecnologias').textContent=new Intl.ListFormat('pt-BR').format(new Set(visiveis.filter(p=>!ehJogo(p)).flatMap(p=>p.usa||[])))+'.';
 
 // ---------- Diário: o mesmo desenho na Floresta e na página de cada jogo ----------
-const posts=lista=>lista.map(p=>`<article class="post"><time>${p.data}</time><div><h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?figura(p.img):''}</article>`).join('');
+const posts=lista=>lista.map(p=>`<article class="post"><time>${p.data}</time><div>${p.jogo?`<a href="${rota(p.jogo)}">${p.jogo.nome}</a>`:''}<h3>${p.titulo}</h3><p>${p.texto}</p>${p.video?`<a href="${p.video}">Ver o vídeo</a>`:''}</div>${p.img?figura(p.img):''}</article>`).join('');
+
+// tela de jogos: as últimas de todos os diários juntas
+const dia=p=>p.data.split('/').reverse().join('');
+$('#ultimos').innerHTML=posts(Object.entries(DIARIO).flatMap(([slug,ps])=>{
+  const jogo=visiveis.find(p=>p.slug===slug||p.link==='#'+slug);
+  return jogo?ps.map(p=>({...p,jogo})):[];
+}).sort((a,b)=>dia(b).localeCompare(dia(a))).slice(0,8));
 
 // ---------- Página de cada projeto ----------
+const zap=$('nav .btn').href.split('?')[0];
 function mostrarProjeto(p){
-  const comPagina=visiveis.filter(x=>x.slug), prox=comPagina[(comPagina.indexOf(p)+1)%comPagina.length];
-  $('#projeto').dataset.cor=p.aba;
+  const comPagina=visiveis.filter(x=>x.slug&&ehJogo(x)===ehJogo(p)), prox=comPagina[(comPagina.indexOf(p)+1)%comPagina.length];
   $('#projeto').innerHTML=`<div class="w">
-    <a class="btn" href="#${p.aba}">← Voltar para os projetos</a>
+    <a class="btn" href="#${p.aba}">← Voltar para os ${ehJogo(p)?'jogos':'trabalhos'}</a>
     <div class="ficha">${foto(p)}<div>
       <h1 tabindex="-1">${p.nome}</h1><p class="status">${p.status} · feito com ${p.tec}</p>
       ${p.sobre.map(t=>`<p>${t}</p>`).join('')}
-      ${p.link?`<a class="btn cheio" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:'<p class="status">Ainda sem link público.</p>'}
+      ${ehJogo(p)?'':`<a class="btn cheio" href="${zap}?text=${encodeURIComponent(`Olá, Márcio! Vi o projeto ${p.nome} no seu site e quero algo parecido.`)}" target="_blank" rel="noopener">Quero algo parecido</a>`}
+      ${p.link?`<a class="btn${ehJogo(p)?' cheio':''}" href="${p.link}" target="_blank" rel="noopener">${p.acao}</a>`:''}
       ${p.exe?`<a class="btn" href="${p.exe}">Baixar para Windows</a>`:''}
       ${p.nota?`<p class="status">${p.nota}</p>`:''}
     </div></div>
@@ -58,23 +48,23 @@ function mostrarProjeto(p){
     <p class="volta"><a class="btn" href="#p-${prox.slug}">Próximo projeto: ${prox.nome} →</a></p></div>`;
 }
 
-// ---------- Navegação (#jogos, #floresta, #p-slug) ----------
+// ---------- Navegação (#sites, #jogos, #floresta, #p-slug) ----------
+const ANTIGOS={saas:'sistemas',futebol:'sistemas',ferramentas:'sistemas'}; // endereços do site antigo que já foram compartilhados
+const indice=t=>t?.id==='lista'||t?.id==='jogos'; // telas com vitrine: na volta de um projeto, a rolagem é devolvida
 const tituloBase=document.title, marcar=id=>$$('nav a').forEach(a=>a.hash==='#'+id&&id!=='inicio'?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 let telaAtual=null, saida={hash:null,y:0}, hashAtual='';
 function abrir(clicou){
   const hash=location.hash.slice(1), p=visiveis.find(p=>p.slug&&hash==='p-'+p.slug);
   if(p)mostrarProjeto(p);
-  let alvo=p?$('#projeto'):document.getElementById(hash);
+  let alvo=p?$('#projeto'):document.getElementById(ANTIGOS[hash]||hash);
   if(!alvo?.closest('.tela'))alvo=$('#inicio');
   const tela=alvo.closest('.tela'), primeira=!telaAtual, mudou=tela!==telaAtual;
   $$('dialog[open]').forEach(d=>d.close());
-  const faixa=()=>$('.faixa').getAnimations()[0]; // escondida, a faixa recomeça do zero; na volta ela continua de onde a pessoa saiu
-  if(mudou&&telaAtual?.id==='lista')saida={hash:hashAtual,y:scrollY,t:faixa()?.currentTime};
+  if(mudou&&indice(telaAtual))saida={hash:hashAtual,y:scrollY};
   $$('.tela').forEach(t=>t.hidden=t!==tela);
-  if(mudou&&tela.id==='lista'&&saida.t&&faixa())faixa().currentTime=saida.t;
   if(mudou||p||clicou){
-    const volta=mudou&&!primeira&&tela.id==='lista'&&hash===saida.hash;
-    const cartao=mudou&&clicou==='voltar'&&tela.id==='lista'&&fotoDe(hashAtual); // "Voltar para os projetos" devolve ao card de onde a pessoa saiu
+    const volta=mudou&&!primeira&&indice(tela)&&hash===saida.hash;
+    const cartao=mudou&&clicou==='voltar'&&indice(tela)&&fotoDe(hashAtual); // "Voltar para os projetos" devolve ao card de onde a pessoa saiu
     if(cartao)cartao.scrollIntoView({block:'center',behavior:'instant'});
     else if(volta)scrollTo({top:saida.y,behavior:'instant'});
     else if(alvo===tela||alvo.id==='inicio')scrollTo({top:0,behavior:'instant'});
@@ -83,13 +73,13 @@ function abrir(clicou){
   }
   if(tela.id!=='lista'){marcar(p?p.aba:'jogos');$('.capa').classList.remove('entra')} // a entrada da capa só roda na primeira vez
   else if(primeira)marcar(alvo.id);
-  document.title=p?`${p.nome} · Márcio Josué`:tela.id==='floresta'?'Floresta Física · Márcio Josué':tituloBase;
+  document.title=p?`${p.nome} · Márcio Josué`:tela.id==='floresta'?'Floresta Física · Márcio Josué':tela.id==='jogos'?'Jogos · Márcio Josué':tituloBase;
   telaAtual=tela;hashAtual=hash;history.scrollRestoration='auto';
 }
 const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id)}),{rootMargin:'-45% 0px -54%'});
-$$('#inicio,.pagina,#sobre').forEach(s=>olho.observe(s));
+$$('#inicio,#sites,#sistemas,#servicos,#etapas,#sobre,#extra').forEach(s=>olho.observe(s));
 
-// Fade entre telas; a foto do projeto voa do card que está na tela (lista ou faixa da capa) para a página dele e volta.
+// Fade entre telas; a foto do projeto voa do card que está na tela para a página dele e volta.
 const fotoDe=hash=>[...$$('a.item')].find(a=>a.hash==='#'+hash&&a.getClientRects().length)?.querySelector('.foto');
 const naTela=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
 function transitar(fn,indo){
