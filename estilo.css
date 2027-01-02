@@ -17,10 +17,11 @@ h1:focus{outline:none}
 .w{width:min(1400px,100% - clamp(2rem,8vw,9rem));margin-inline:auto}
 .linha{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 
-.btn{display:inline-block;padding:.75rem 1.3rem;border:1.5px solid var(--texto);border-radius:8px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--texto);transition:background .2s,color .2s}
-.btn:hover{background:var(--texto);color:var(--fundo)}
+.btn{display:inline-block;padding:.75rem 1.3rem;border:1.5px solid var(--texto);border-radius:8px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--texto);transition:background .2s,color .2s,scale .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{scale:.97}
+@media(hover:hover){.btn:hover{background:var(--texto);color:var(--fundo)}}
 .btn.cheio{background:var(--tomate);border-color:var(--tomate);color:var(--tinta)}
-.btn.cheio:hover{background:#ff8166;border-color:#ff8166}
+@media(hover:hover){.btn.cheio:hover{background:#ff8166;border-color:#ff8166;color:var(--tinta)}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--linha)}
 nav .w{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem);height:4.25rem}
@@ -53,13 +54,14 @@ h2{font-size:clamp(2rem,4.2vw,3.9rem);margin-bottom:clamp(1.5rem,3vw,2.75rem)}
 
 /* vitrine */
 .vitrine{display:flex;flex-wrap:wrap;gap:clamp(2.5rem,5vw,4.5rem) clamp(1.25rem,2.5vw,2.5rem)}
-.item{flex:1 1 19rem;text-decoration:none}
+.item{flex:1 1 19rem;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.item:active .foto{opacity:.85}
 .grande{flex-basis:100%}
 .foto{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;padding:7% 0 0 7%;border-radius:16px;background:var(--cor)}
 .foto>picture{height:100%}
 .foto img{width:100%;border-radius:8px 0 0;transition:translate .6s cubic-bezier(.2,.8,.3,1)}
 .foto>picture>img{height:102%;object-fit:cover;object-position:left top} /* a tela vaza pela borda de baixo do painel; os 2% cobrem o deslize do hover */
-.item:hover .foto img{translate:0 -1.5%}
+@media(hover:hover){.item:hover .foto img{translate:0 -1.5%}}
 .foto:has(.cel){padding-right:15%}
 .foto:has(.cel)>picture>img{border-radius:8px 8px 0 0}
 .cel{position:absolute;right:6%;bottom:-6%;width:25%;border:.3rem solid #0c0a1c;border-radius:1.15rem;overflow:hidden;background:#0c0a1c}
@@ -175,8 +177,28 @@ dialog::backdrop{background:#17123af2}
 @media(max-width:640px){
   #zoom{max-width:100vw}#zoom img{max-width:none;max-height:none;height:70dvh}
   #sobre,#servicos dl>div{grid-template-columns:1fr}
-  #sobre>img{width:min(13rem,65%)}
-  nav .marca{font-size:1.05rem}nav .btn{padding:.5rem .65rem}
+  #sobre>img{width:min(15rem,70%);margin-inline:auto}
+  nav .marca{font-size:1.15rem}
+  nav .btn{padding:.7rem .9rem}
+  #menu,nav .marca{min-height:2.75rem;display:flex;align-items:center}
   .capa .linha,.capa .btn{width:100%;text-align:center}
+  /* telas maiores: no painel pequeno, o print inteiro fica ilegível */
+  .foto{aspect-ratio:4/3}
+  .cheia{aspect-ratio:16/10}
+  .foto:not(.cheia):not(:has(.cel))>picture>img{height:135%}
+  .foto:has(.cel){aspect-ratio:16/11;padding-right:12%}
+  .cel{width:30%;right:4%;bottom:-9%}
+  /* área de toque de pelo menos 44 px */
+  #servicos dd a,.post a{display:inline-flex;align-items:center;min-height:2.75rem;margin:0}
+  #servicos dd p{margin:0}
+  .hora button{min-height:2.75rem}
+  /* galerias passam para o lado; a próxima foto aparece na beirada */
+  .fotos{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:.75rem;margin-inline:-1rem;padding-inline:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;scrollbar-width:none}
+  .fotos button{scroll-snap-align:start}
+  .ficha{margin:1.5rem 0 2.5rem}
+  .ficha .btn,footer .btn{flex:1;text-align:center}
+  .ficha .btn{display:block;margin:.75rem 0 0}
+  footer .btn.cheio{flex-basis:100%}
+  .volta .btn{width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

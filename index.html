@@ -2,17 +2,18 @@
 <html lang="pt-BR">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<!-- só depois da página pronta: é o arquivo mais pesado e atrasava o celular -->
+<script>addEventListener('load',()=>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-56J4MD6D');</script>
+})(window,document,'script','dataLayer','GTM-56J4MD6D'));</script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Márcio Josué · Sites e sistemas para empresas</title>
 <meta name="description" content="Landing pages, lojas on-line e sistemas sob medida, feitos do zero por Márcio Josué. Veja os trabalhos e converse pelo WhatsApp.">
-<meta name="theme-color" content="#17123a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Márcio Josué · Sites e sistemas para empresas">
 <meta property="og:description" content="Landing pages, lojas on-line e sistemas sob medida, feitos do zero por Márcio Josué. Veja os trabalhos e converse pelo WhatsApp.">
 <meta property="og:type" content="website">
@@ -24,9 +25,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="canonical" href="https://www.carnevali.dev/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,7 +159,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section id="machado"><div class="w">
     <h2>Pegue o machado</h2>
-    <p>Uma amostra de brinquedo da ideia do jogo. Clique na árvore até ela cair.</p>
+    <p>Uma amostra de brinquedo da ideia do jogo. Toque na árvore até ela cair.</p>
     <canvas width="1000" height="420" role="img" aria-label="Árvore que pode ser derrubada"></canvas>
     <div class="linha"><button class="btn cheio" id="golpe">Dar machadada</button><button class="btn" id="replantar">Replantar</button><span id="aviso" aria-live="polite"></span></div>
   </div></section>
@@ -171,7 +173,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section><div class="w">
     <h2>Por dentro da mata</h2>
-    <p>Capturas reais do jogo em desenvolvimento. Clique para ampliar.</p>
+    <p>Capturas reais do jogo em desenvolvimento. Toque numa foto para ampliar.</p>
     <div class="fotos" id="fotos"></div>
     <p class="volta"><a class="btn" href="#jogos">← Voltar para os jogos</a></p>
   </div></section>
