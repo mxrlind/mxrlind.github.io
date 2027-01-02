@@ -77,7 +77,7 @@ function abrir(clicou){
   telaAtual=tela;hashAtual=hash;history.scrollRestoration='auto';
 }
 const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id)}),{rootMargin:'-45% 0px -54%'});
-$$('#inicio,#sites,#sistemas,#servicos,#etapas,#sobre,#extra').forEach(s=>olho.observe(s));
+$$('#inicio,#sites,#sistemas,#servicos,#etapas,#sobre').forEach(s=>olho.observe(s));
 
 // Fade entre telas; a foto do projeto voa do card que está na tela para a página dele e volta.
 const fotoDe=hash=>[...$$('a.item')].find(a=>a.hash==='#'+hash&&a.getClientRects().length)?.querySelector('.foto');
@@ -100,6 +100,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
+  if(a.closest('#links:popover-open'))$('#links').hidePopover();
   ir(a.hash,a.closest('.tela')?'voltar':true);
 });
 // botão voltar do navegador (o clique acima já abriu a tela, então aqui não há nada a fazer)

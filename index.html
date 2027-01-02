@@ -26,7 +26,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,12 +63,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager (noscript) -->
 <nav aria-label="Principal"><div class="w">
   <a class="marca" href="#inicio" aria-label="Márcio Josué, início">Márcio Josué</a>
-  <a href="#sites">Sites</a>
-  <a href="#sistemas">Sistemas</a>
-  <a class="extra" href="#etapas">Como funciona</a>
-  <a class="extra" href="#sobre">Sobre</a>
-  <a class="extra" href="#jogos">Jogos</a>
+  <div id="links" popover>
+    <a href="#sites">Sites</a>
+    <a href="#sistemas">Sistemas</a>
+    <a href="#etapas">Como funciona</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#jogos">Jogos</a>
+  </div>
   <a class="btn cheio" href="https://wa.me/5521973406091?text=Ol%C3%A1%2C%20M%C3%A1rcio!%20Vi%20o%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
+  <button id="menu" popovertarget="links">Menu</button>
 </div></nav>
 
 <main>
@@ -119,12 +122,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </section>
 
-  <section class="w" id="extra">
-    <a href="#jogos">
-      <picture><source media="(max-width:640px)" srcset="img/celular/lago.webp"><img src="img/lago.webp" alt="" loading="lazy"></picture>
-      <span><strong>Também faço jogos</strong><span>Nas horas vagas, e conto o andamento num diário de programação.</span><u>Ver os jogos e o diário</u></span>
-    </a>
-  </section>
   <noscript><p class="w">Ative o JavaScript para ver os projetos, ou visite <a href="https://github.com/mxrlind">github.com/mxrlind</a>.</p></noscript>
 </div>
 
@@ -188,13 +185,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a class="btn" href="https://instagram.com/iammarcinho18" target="_blank" rel="noopener">Instagram</a>
     <a class="btn" href="https://github.com/mxrlind" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <small>Márcio Josué, 2027 · <a href="#jogos">Jogos e diário de programação</a></small>
+  <small>Márcio Josué, 2027</small>
 </div></footer>
 
 <dialog id="zoom" closedby="any" aria-label="Imagem ampliada"><form method="dialog"><button aria-label="Fechar imagem"><img alt=""></button></form></dialog>
 
 <script src="diario.js?v=7"></script>
 <script src="projetos.js?v=13"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

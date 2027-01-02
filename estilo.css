@@ -27,6 +27,8 @@ nav .w{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem);height:4.25rem
 nav a:not(.btn){padding:.5rem 0;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 #0000;transition:box-shadow .2s}
 nav a:not(.btn,.marca):is(:hover,[aria-current]){box-shadow:inset 0 -2px var(--texto)}
 nav .btn{padding:.6rem 1rem}
+#links{display:flex;position:static;gap:inherit;width:auto;height:auto;padding:0;border:0;background:var(--fundo);color:inherit;overflow:visible}
+#menu{display:none;padding:.5rem 0;font-weight:700}
 nav .marca{margin-right:auto;font-size:1.25rem;font-weight:700}
 
 /* fade entre telas */
@@ -46,7 +48,8 @@ nav .marca{margin-right:auto;font-size:1.25rem;font-weight:700}
 @keyframes sobe{from{opacity:0;translate:0 1rem}}
 
 h2{font-size:clamp(2rem,4.2vw,3.9rem);margin-bottom:clamp(1.5rem,3vw,2.75rem)}
-#sistemas,#servicos,#sobre,#extra{padding-top:var(--secao)}
+#sistemas,#servicos,#sobre{padding-top:var(--secao)}
+#sobre{padding-bottom:var(--secao)}
 
 /* vitrine */
 .vitrine{display:flex;flex-wrap:wrap;gap:clamp(2.5rem,5vw,4.5rem) clamp(1.25rem,2.5vw,2.5rem)}
@@ -102,15 +105,6 @@ h2{font-size:clamp(2rem,4.2vw,3.9rem);margin-bottom:clamp(1.5rem,3vw,2.75rem)}
 #sobre p{max-width:36rem;margin-bottom:1rem;font-size:1.15rem}
 #sobre .chamada{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:700;line-height:1.25}
 #sobre h3{margin:2rem 0 .6rem;font-size:1.25rem}
-
-/* jogos: convite discreto no fim da página inicial */
-#extra{padding-bottom:var(--secao)}
-#extra a{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:clamp(1.25rem,3vw,3rem);align-items:center;padding-top:clamp(1.5rem,3vw,2.5rem);border-top:1px solid var(--linha);text-decoration:none}
-#extra img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-#extra span>*{display:block}
-#extra strong{font:700 1.5rem/1.1 var(--display);letter-spacing:-.03em}
-#extra span span{margin:.4rem 0 .7rem;color:var(--suave)}
-#extra u{font-weight:700}
 
 /* tela de jogos */
 #jogos,#projeto{padding:2rem 0 var(--secao);min-height:calc(100svh - 4.25rem)}
@@ -172,14 +166,17 @@ dialog::backdrop{background:#17123af2}
   .ficha{grid-template-columns:1fr}
   .post{grid-template-columns:1fr;gap:.75rem}
   .hora{margin-left:0}
-  nav .extra{display:none}
+  /* menu do celular: a mesma lista de links, aberta pelo botão (popover nativo) */
+  #menu{display:block}
+  #links{display:none;inset:4.25rem 0 auto;width:100%;padding:.5rem clamp(1rem,4vw,4.5rem) 1.25rem;border-bottom:1px solid var(--linha);box-shadow:0 1.5rem 2rem -1rem #17123a33}
+  #links:popover-open{display:block}
+  #links a{display:block;padding:.8rem 0;font-size:1.2rem}
 }
 @media(max-width:640px){
   #zoom{max-width:100vw}#zoom img{max-width:none;max-height:none;height:70dvh}
-  #sobre,#extra a,#servicos dl>div{grid-template-columns:1fr}
+  #sobre,#servicos dl>div{grid-template-columns:1fr}
   #sobre>img{width:min(13rem,65%)}
-  nav .w{gap:.8rem}nav .marca{font-size:1.05rem}nav .btn{padding:.5rem .65rem}
+  nav .marca{font-size:1.05rem}nav .btn{padding:.5rem .65rem}
   .capa .linha,.capa .btn{width:100%;text-align:center}
 }
-@media(max-width:380px){nav a:not(.marca,.btn){display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
